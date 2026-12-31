@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>جدول تناوبی عنصرها</title>
+<meta name="claude:search" content="جدول تناوبی تعاملی فارسی با هر ۱۱۸ عنصر. جستجو، فیلتر دسته‌ها، نمایش حالت ماده در دماهای مختلف، مدل اتمی بور، توضیحات و مقایسه‌ی عنصرها. Interactive Persian periodic table.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f6;--card:#fff;--ink:#14233b;--mut:#5b6b82;--line:#cbd5e1;--mix:28%;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--card:#101014;--ink:#f2f4f8;--mut:#9aa3b2;--line:#2a2a33;--mix:34%;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#000;--card:#101014;--ink:#f2f4f8;--mut:#9aa3b2;--line:#2a2a33;--mix:34%;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 Vazirmatn,Tahoma,sans-serif;padding:16px}
+h1{font-size:2rem;font-weight:900;margin:0}p{margin:6px 0}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+button{cursor:pointer}:focus-visible{outline:3px solid #3b82f6}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.wrap{overflow-x:auto;direction:ltr;padding-bottom:8px}
+#grid{display:grid;grid-template-columns:repeat(18,minmax(52px,1fr));gap:3px;min-width:990px}
+.el{background:color-mix(in srgb,var(--c) var(--mix),var(--card));border:0;border-bottom:3px solid var(--c);border-radius:4px;padding:2px;line-height:1.25;text-align:center;aspect-ratio:1/1.12;overflow:hidden}
+.el small{display:block;font-size:9px;white-space:nowrap}.el b{display:block;font-size:19px;direction:ltr}
+.el.off{opacity:.15}.el.sel{outline:3px solid var(--ink)}
+.chip{border-inline-start:10px solid var(--c);font-size:13px}.chip.on{background:var(--ink);color:var(--bg)}
+dialog{width:min(560px,94vw);max-height:88vh;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:16px}
+dialog::backdrop{background:#0008}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:5px;text-align:start;vertical-align:top}
+.scroll{overflow-x:auto}.meter{height:5px;background:#3b82f6;border-radius:3px}
+svg{display:block;margin:auto;max-width:260px;width:100%}
+.tip{background:var(--bg);border-radius:8px;padding:8px 12px}
+h1{background:linear-gradient(90deg,#e8554e,#f29e38,#6aaf45,#3b9fe0,#a466d6,#e8554e);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite;width:fit-content}
+@keyframes flow{to{background-position:200%}}
+.el{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 55%,var(--card)),color-mix(in srgb,var(--c) 14%,var(--card)));transition:transform .18s,box-shadow .18s,opacity .3s;animation:in .5s backwards}
+.el:hover,.el:focus-visible{transform:scale(1.18);box-shadow:0 0 18px var(--c);z-index:2;position:relative}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.7)}}
+#grid{padding:8px}.el small{overflow:hidden;text-overflow:ellipsis;font-size:8.5px}
+dialog[open]{animation:in .3s;box-shadow:0 0 50px #3b82f655}
+.orb{animation:spin linear infinite;transform-origin:0 0}@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 20% 25%,#3b82f633,transparent 35%),radial-gradient(circle at 80% 30%,#a466d633,transparent 35%),radial-gradient(circle at 50% 80%,#e8554e26,transparent 35%);animation:aurora 14s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate(6%,-5%) rotate(8deg)}}
+button,input,select{border-radius:999px;transition:transform .15s,box-shadow .2s}button:hover{box-shadow:0 4px 16px #3b82f655;transform:translateY(-2px)}button:active{transform:scale(.94)}
+.el{border-radius:9px;box-shadow:inset 0 1px 0 #ffffff55}
+dialog{border-radius:24px;border:1px solid var(--c,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--c,#3b82f6) 18%,var(--card)),var(--card) 45%);box-shadow:0 20px 70px color-mix(in srgb,var(--c,#3b82f6) 45%,transparent)}
+dialog[open]{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}dialog.closing{animation:shut .25s ease-in forwards}
+dialog::backdrop{background:#000a;backdrop-filter:blur(7px);animation:fade .35s}dialog.closing::backdrop{animation:fade .25s reverse forwards}
+dialog>*{animation:in .4s backwards}
+@keyframes pop{from{opacity:0;transform:translateY(60px) scale(.7) rotateX(25deg)}}
+@keyframes shut{to{opacity:0;transform:translateY(50px) scale(.8)}}
+@keyframes fade{from{opacity:0}}
+h2{text-align:center;font-size:1.8rem;margin:6px 0}
+.atom{perspective:700px;text-align:center}.atom svg{max-width:300px;overflow:visible;transition:transform .8s}
+.atom.tilt svg{transform:rotateX(60deg) rotateZ(-12deg)}
+.atom .e{fill:var(--c);filter:drop-shadow(0 0 4px var(--c))}
+th{color:var(--mut)}tr{transition:background .2s}tr:hover{background:color-mix(in srgb,var(--c,#3b82f6) 14%,transparent)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::backdrop{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth}body{transition:background-color .5s,color .5s}
+.el{transition:transform .35s cubic-bezier(.2,1.5,.4,1),box-shadow .35s,opacity .45s,filter .45s;will-change:transform;-webkit-tap-highlight-color:transparent}
+.el.off{transform:scale(.82);filter:grayscale(1)}.el:active{transform:scale(.92)}
+.el.sel{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 20px var(--c)}}
+@keyframes pop{from{opacity:0;transform:translate(var(--x,0px),var(--y,60px)) scale(.12)}}
+@keyframes shut{to{opacity:0;transform:translate(var(--x,0px),var(--y,60px)) scale(.12)}}
+dialog[open]{animation:pop .55s cubic-bezier(.16,1,.3,1)}dialog.closing{animation:shut .25s cubic-bezier(.5,0,.8,.4) forwards}
+@keyframes row{from{opacity:0;transform:translateX(24px)}}
+tr{animation:row .5s cubic-bezier(.16,1,.3,1) backwards}
+tr:nth-child(2){animation-delay:.04s}tr:nth-child(3){animation-delay:.08s}tr:nth-child(4){animation-delay:.12s}tr:nth-child(5){animation-delay:.16s}tr:nth-child(6){animation-delay:.2s}tr:nth-child(n+7){animation-delay:.24s}
+.meter{transform-origin:left;animation:grow .8s .2s cubic-bezier(.16,1,.3,1) backwards}[dir=rtl] .meter{transform-origin:right}@keyframes grow{from{transform:scaleX(0)}}
+.fx{position:fixed;left:0;top:0;border-radius:50%;pointer-events:none;z-index:9}
+#glow{width:320px;height:320px;margin:-160px;background:radial-gradient(circle,#60a5fa30,transparent 65%);transition:transform .25s ease-out;transform:translate(-999px,0);z-index:0}
+@media(prefers-reduced-motion:reduce){.fx{display:none}}
+.wrap{background:color-mix(in srgb,var(--card) 55%,transparent);border:1px solid var(--line);border-radius:20px;padding:8px;box-shadow:0 14px 50px #3b82f622}
+input[type=range]{accent-color:#8b5cf6;flex:1;max-width:340px;padding:0}
+#q:focus{box-shadow:0 0 0 4px #8b5cf655}
+.chip:not(.on){background:color-mix(in srgb,var(--c) 18%,var(--card))}
+*{scrollbar-width:thin;scrollbar-color:#8b5cf6 transparent}
+.atom canvas{display:block;margin:8px auto;width:min(320px,100%);aspect-ratio:1;touch-action:none;cursor:grab;border-radius:50%;background:radial-gradient(circle,#1e1b4b,#000 70%);animation:in .6s}
+</style></head><body>
+<h1>جدول تناوبی عنصرها</h1>
+<p id="intro">روی هر عنصر بزنید تا شکل اتم، ویژگی‌ها و نکته‌هایش را ببینید.</p>
+<div class="bar"><select id="lang" aria-label="Language"><option value="fa">فارسی</option><option value="en">English</option><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option></select><button id="theme" aria-label="Theme">⚫ / ⚪</button></div>
+<div class="bar">
+<input id="q" placeholder="نام، نماد یا عدد اتمی" aria-label="جستجو">
+<select id="mode" aria-label="رنگ‌بندی"><option value="cat">رنگ بر اساس دسته</option><option value="state">حالت ماده</option><option value="3">الکترونگاتیوی</option><option value="2">جرم اتمی</option><option value="4">نقطه ذوب</option><option value="6">چگالی</option></select>
+<button id="cmpBtn">مقایسه (۰)</button></div>
+<div class="bar"><label for="t"><span id="tl">دما</span>: <b id="tv"></b></label><input type="range" id="t" min="0" max="6000" value="298"></div>
+<div class="bar" id="cats"></div>
+<p id="legend"></p>
+<div class="wrap"><div id="grid"></div></div>
+<dialog id="dlg"></dialog>
+<script>
+const D="H,هیدروژن,1.008,2.20,14,20,0.00009;He,هلیم,4.0026,,,4.2,0.00018;Li,لیتیم,6.94,0.98,454,1603,0.534;Be,بریلیم,9.012,1.57,1560,2742,1.85;B,بور,10.81,2.04,2349,4200,2.34;C,کربن,12.011,2.55,3823,4098,2.27;N,نیتروژن,14.007,3.04,63,77,0.00125;O,اکسیژن,15.999,3.44,54,90,0.00143;F,فلوئور,18.998,3.98,53,85,0.0017;Ne,نئون,20.180,,25,27,0.0009;Na,سدیم,22.990,0.93,371,1156,0.97;Mg,منیزیم,24.305,1.31,923,1363,1.74;Al,آلومینیم,26.982,1.61,933,2743,2.70;Si,سیلیسیم,28.085,1.90,1687,3538,2.33;P,فسفر,30.974,2.19,317,554,1.82;S,گوگرد,32.06,2.58,388,718,2.07;Cl,کلر,35.45,3.16,172,239,0.0032;Ar,آرگون,39.95,,84,87,0.0018;K,پتاسیم,39.098,0.82,337,1032,0.86;Ca,کلسیم,40.078,1.00,1115,1757,1.55;Sc,اسکاندیم,44.956,1.36,1814,3109,2.99;Ti,تیتانیم,47.867,1.54,1941,3560,4.51;V,وانادیم,50.942,1.63,2183,3680,6.0;Cr,کروم,51.996,1.66,2180,2944,7.15;Mn,منگنز,54.938,1.55,1519,2334,7.3;Fe,آهن,55.845,1.83,1811,3134,7.87;Co,کبالت,58.933,1.88,1768,3200,8.86;Ni,نیکل,58.693,1.91,1728,3003,8.9;Cu,مس,63.546,1.90,1358,2835,8.96;Zn,روی,65.38,1.65,693,1180,7.14;Ga,گالیم,69.723,1.81,303,2676,5.91;Ge,ژرمانیم,72.630,2.01,1211,3106,5.32;As,آرسنیک,74.922,2.18,,887,5.73;Se,سلنیم,78.971,2.55,494,958,4.81;Br,برم,79.904,2.96,266,332,3.10;Kr,کریپتون,83.798,3.00,116,120,0.0037;Rb,روبیدیم,85.468,0.82,312,961,1.53;Sr,استرانسیم,87.62,0.95,1050,1655,2.64;Y,ایتریم,88.906,1.22,1799,3609,4.47;Zr,زیرکونیم,91.224,1.33,2128,4682,6.52;Nb,نیوبیم,92.906,1.6,2750,5017,8.57;Mo,مولیبدن,95.95,2.16,2896,4912,10.2;Tc,تکنسیم,[97],1.9,2430,4538,11;Ru,روتنیم,101.07,2.2,2607,4423,12.1;Rh,رودیم,102.91,2.28,2237,3968,12.4;Pd,پالادیم,106.42,2.20,1828,3236,12.0;Ag,نقره,107.87,1.93,1235,2435,10.5;Cd,کادمیم,112.41,1.69,594,1040,8.69;In,ایندیم,114.82,1.78,430,2345,7.31;Sn,قلع,118.71,1.96,505,2875,7.29;Sb,آنتیموان,121.76,2.05,904,1860,6.68;Te,تلوریم,127.60,2.1,723,1261,6.23;I,ید,126.90,2.66,387,457,4.93;Xe,زنون,131.29,2.6,161,165,0.0059;Cs,سزیم,132.91,0.79,302,944,1.87;Ba,باریم,137.33,0.89,1000,2118,3.62;La,لانتان,138.91,1.10,1193,3737,6.15;Ce,سریم,140.12,1.12,1068,3716,6.77;Pr,پرازئودیمیم,140.91,1.13,1208,3793,6.77;Nd,نئودیمیم,144.24,1.14,1297,3347,7.01;Pm,پرومتیم,[145],,1315,3273,7.26;Sm,ساماریم,150.36,1.17,1345,2067,7.52;Eu,اروپیم,151.96,,1099,1802,5.24;Gd,گادولینیم,157.25,1.20,1585,3546,7.90;Tb,تربیم,158.93,,1629,3503,8.23;Dy,دیسپروزیم,162.50,1.22,1680,2840,8.55;Ho,هولمیم,164.93,1.23,1734,2993,8.80;Er,اربیم,167.26,1.24,1802,3141,9.07;Tm,تولیم,168.93,1.25,1818,2223,9.32;Yb,ایتربیم,173.05,,1097,1469,6.90;Lu,لوتسیم,174.97,1.27,1925,3675,9.84;Hf,هافنیم,178.49,1.3,2506,4876,13.3;Ta,تانتال,180.95,1.5,3290,5731,16.4;W,تنگستن,183.84,2.36,3695,5828,19.3;Re,رنیم,186.21,1.9,3459,5869,20.8;Os,اسمیم,190.23,2.2,3306,5285,22.59;Ir,ایریدیم,192.22,2.20,2719,4403,22.56;Pt,پلاتین,195.08,2.28,2041,4098,21.5;Au,طلا,196.97,2.54,1337,3129,19.3;Hg,جیوه,200.59,2.00,234,630,13.53;Tl,تالیم,204.38,1.62,577,1746,11.8;Pb,سرب,207.2,2.33,601,2022,11.3;Bi,بیسموت,208.98,2.02,545,1837,9.79;Po,پولونیم,[209],2.0,527,1235,9.20;At,آستاتین,[210],2.2,,,;Rn,رادون,[222],,202,211,0.0097;Fr,فرانسیم,[223],0.7,,,;Ra,رادیم,[226],0.9,973,2010,5.0;Ac,آکتینیم,[227],1.1,1323,3471,10;Th,توریم,232.04,1.3,2023,5061,11.7;Pa,پروتاکتینیم,231.04,1.5,1845,,15.4;U,اورانیم,238.03,1.38,1408,4404,19.1;Np,نپتونیم,[237],1.36,917,4447,20.2;Pu,پلوتونیم,[244],1.28,913,3501,19.7;Am,امریسیم,[243],1.3,1449,2880,12;Cm,کوریم,[247],1.3,1618,3383,13.5;Bk,برکلیم,[247],1.3,1259,,14.8;Cf,کالیفرنیم,[251],1.3,1173,,15.1;Es,اینشتینیم,[252],1.3,1133,,;Fm,فرمیم,[257],,,,;Md,مندلیفیم,[258],,,,;No,نوبلیم,[259],,,,;Lr,لارنسیم,[266],,,,;Rf,رادرفوردیم,[267],,,,;Db,دوبنیم,[268],,,,;Sg,سیبورگیم,[269],,,,;Bh,بوریم,[270],,,,;Hs,هاسیم,[269],,,,;Mt,مایتنریم,[278],,,,;Ds,دارمشتادیم,[281],,,,;Rg,رونتگنیم,[282],,,,;Cn,کوپرنیسیم,[285],,,,;Nh,نیهونیم,[286],,,,;Fl,فلروویم,[289],,,,;Mc,مسکوویم,[290],,,,;Lv,لیورموریم,[293],,,,;Ts,تنسین,[294],,,,;Og,اوگانسون,[294],,,,".split(";").map(s=>s.split(","));
+const N={H:"فراوان‌ترین عنصر جهان و سوخت خورشید.",He:"در فشار عادی حتی نزدیک صفر مطلق جامد نمی‌شود. بالون‌ها و خنک‌سازی MRI.",Li:"سبک‌ترین فلز؛ قلب باتری‌های گوشی.",Be:"در پنجره‌ی دستگاه‌های پرتو ایکس؛ غبارش سمی است.",B:"در شیشه‌ی پیرکس.",C:"الماس و گرافیت هر دو کربن خالص‌اند؛ پایه‌ی حیات.",N:"حدود ۷۸٪ هوا.",O:"حدود ۲۱٪ هوا و لازم برای تنفس.",F:"واکنش‌پذیرترین عنصر؛ ترکیباتش در خمیردندان.",Ne:"نور نارنجی-قرمز تابلوهای نئون.",Na:"با آب به‌شدت واکنش می‌دهد؛ جزء نمک خوراکی.",Mg:"مرکز مولکول کلروفیل.",Al:"فراوان‌ترین فلز پوسته‌ی زمین.",Si:"اساس تراشه‌های رایانه.",P:"در DNA و استخوان.",S:"بوی تخم‌مرغ گندیده از ترکیب آن با هیدروژن است.",Cl:"ضدعفونی آب.",K:"برای کار عصب‌ها لازم است؛ در موز.",Ca:"اصلی‌ترین فلز استخوان و دندان.",Ti:"محکم، سبک و سازگار با بدن؛ در ایمپلنت.",Cr:"فولاد ضدزنگ را ضدزنگ می‌کند.",Fe:"جزء هموگلوبین و بخش اصلی هسته‌ی زمین.",Cu:"رسانای عالی سیم‌ها.",Zn:"پوشش گالوانیزه برای جلوگیری از زنگ.",Ga:"در کف دست ذوب می‌شود.",Br:"یکی از دو عنصر مایع در دمای اتاق.",Ag:"رساناترین عنصر برای برق و گرما.",Sn:"همراه مس، برنز می‌سازد.",I:"برای غده‌ی تیروئید لازم است.",Xe:"در لامپ‌های پرنور و پیشرانه‌ی یونی.",Cs:"ساعت اتمی و تعریف ثانیه.",Nd:"آهنرباهای بسیار قوی.",W:"بالاترین نقطه ذوب در میان فلزها.",Os:"چگال‌ترین عنصر پایدار.",Pt:"کاتالیزور خودرو.",Au:"زنگ نمی‌زند و بسیار چکش‌خوار است.",Hg:"تنها فلز مایع در دمای اتاق معمولی؛ سمی.",Pb:"سپر در برابر پرتو؛ سمی.",U:"سوخت نیروگاه هسته‌ای.",Pu:"منبع انرژی برخی کاوشگرهای فضایی.",Am:"در آشکارساز دود.",Md:"به افتخار مندلیف، پدر جدول تناوبی.",Og:"آخرین عنصر شناخته‌شده‌ی جدول."};
+const C={alk:["فلز قلیایی","#e8554e","نرم و بسیار واکنش‌پذیر، با یک الکترون ظرفیت."],ae:["قلیایی خاکی","#f29e38","فلزهایی واکنش‌پذیر با دو الکترون ظرفیت."],tm:["فلز واسطه","#d9b51f","معمولاً سخت و رسانا، با چند عدد اکسایش."],post:["فلز اصلی","#5aa9a0","فلزهایی نرم‌تر از فلزهای واسطه."],md:["شبه‌فلز","#6aaf45","ویژگی‌هایی بین فلز و نافلز."],nm:["نافلز","#3b9fe0","بیشتر رسانای ضعیف؛ پایه‌ی ترکیبات زیستی."],hal:["هالوژن","#6c78e8","نافلزهای واکنش‌پذیر که نمک می‌سازند."],ng:["گاز نجیب","#a466d6","لایه‌ی بیرونی پایدار و واکنش‌پذیری بسیار کم."],ln:["لانتانید","#dc5f9d","عنصرهای خاکی کمیاب، مهم در آهنربا و نمایشگر."],ac:["آکتینید","#a8735a","همگی پرتوزا."],unk:["ویژگی نامشخص","#8a94a6","عنصر فوق‌سنگین ساختگی؛ ویژگی‌ها عمدتاً پیش‌بینی‌اند."]};
+const cat=z=>z>=57&&z<=71?"ln":z>=89&&z<=103?"ac":[3,11,19,37,55,87].includes(z)?"alk":[4,12,20,38,56,88].includes(z)?"ae":[2,10,18,36,54,86].includes(z)?"ng":[9,17,35,53,85].includes(z)?"hal":[1,6,7,8,15,16,34].includes(z)?"nm":[5,14,32,33,51,52].includes(z)?"md":[13,31,49,50,81,82,83,84].includes(z)?"post":z>=109?"unk":"tm";
+function pos(z){const E=[0,2,10,18,36,54,86,118];let p=1;while(z>E[p])p++;const i=z-E[p-1];
+if(z>=57&&z<=71)return[9,z-54,6,null];if(z>=89&&z<=103)return[10,z-86,7,null];
+let g=p==1?(z==1?1:18):p<4?(i<3?i:i+10):p<6?i:(i<3?i:i-14);return[p,g,p,g]}
+const O="1s2s2p3s3p4s3d4p5s4d5p6s4f5d6p7s5f6d7p".match(/../g),cap={s:2,p:6,d:10,f:14};
+const X={24:"3d5 4s1",29:"3d10 4s1",41:"4d4 5s1",42:"4d5 5s1",44:"4d7 5s1",45:"4d8 5s1",46:"4d10 5s0",47:"4d10 5s1",57:"4f0 5d1",58:"4f1 5d1",64:"4f7 5d1",78:"4f14 5d9 6s1",79:"4f14 5d10 6s1",89:"5f0 6d1",90:"5f0 6d2",91:"5f2 6d1",92:"5f3 6d1",93:"5f4 6d1",96:"5f7 6d1",103:"5f14 6d0 7p1"};
+function conf(z){let n=z,c={};for(const o of O){if(!n)break;c[o]=Math.min(n,cap[o[1]]);n-=c[o]}
+(X[z]||"").split(" ").filter(Boolean).forEach(s=>c[s.slice(0,2)]=+s.slice(2));
+const k=Object.keys(c).filter(k=>c[k]).sort((a,b)=>a[0]-b[0]||"spdf".indexOf(a[1])-"spdf".indexOf(b[1]));
+const sh=[];k.forEach(o=>sh[o[0]-1]=(sh[o[0]-1]||0)+c[o]);return[k.map(o=>o+"<sup>"+c[o]+"</sup>").join(" "),sh]}
+const K=["جدول تناوبی عنصرها","روی هر عنصر بزنید تا شکل اتم، ویژگی‌ها و نکته‌هایش را ببینید.","نام، نماد یا عدد اتمی","رنگ بر اساس دسته","حالت ماده","الکترونگاتیوی","جرم اتمی","نقطه ذوب","چگالی","مقایسه","دما","همه","جامد","مایع","گاز","نامشخص","عدد اتمی","دسته","دوره","گروه","بلوک","پروتون / الکترون","لایه‌ها","آرایش الکترونی","نقطه جوش","حالت در ۲۵°C","بستن","قبلی","بعدی","افزودن به مقایسه","حذف از مقایسه","پاک کردن","دست‌کم دو عنصر انتخاب کنید (حداکثر سه).","پرتوزا: ایزوتوپ پایدار ندارد.","خاکستری: جامد، آبی: مایع، قرمز: گاز","آبی کمترین و قرمز بیشترین مقدار است.",...Object.values(C).map(c=>c[0])];
+const L={
+en:"Periodic table of elements|Tap an element to see its atom and properties.|Name, symbol or number|Color by category|State of matter|Electronegativity|Atomic mass|Melting point|Density|Compare|Temperature|All|Solid|Liquid|Gas|Unknown|Atomic number|Category|Period|Group|Block|Protons / electrons|Shells|Electron configuration|Boiling point|State at 25°C|Close|Previous|Next|Add to compare|Remove from compare|Clear|Pick at least two elements (up to three).|Radioactive: no stable isotope.|Gray: solid, blue: liquid, red: gas|Blue is lowest, red is highest.|Alkali metal|Alkaline earth|Transition metal|Post-transition metal|Metalloid|Nonmetal|Halogen|Noble gas|Lanthanide|Actinide|Unknown properties",
+ar:"الجدول الدوري للعناصر|اضغط على عنصر لترى ذرته وخصائصه.|الاسم أو الرمز أو العدد|التلوين حسب الفئة|حالة المادة|الكهرسلبية|الكتلة الذرية|درجة الانصهار|الكثافة|مقارنة|الحرارة|الكل|صلب|سائل|غاز|غير معروف|العدد الذري|الفئة|الدورة|المجموعة|المستوى الفرعي|بروتونات / إلكترونات|المدارات|التوزيع الإلكتروني|درجة الغليان|الحالة عند 25°C|إغلاق|السابق|التالي|أضف للمقارنة|أزل من المقارنة|مسح|اختر عنصرين على الأقل (ثلاثة كحد أقصى).|مشع: لا نظير مستقر له.|رمادي: صلب، أزرق: سائل، أحمر: غاز|الأزرق أدنى قيمة والأحمر أعلى.|فلز قلوي|فلز قلوي ترابي|فلز انتقالي|فلز بعد انتقالي|شبه فلز|لافلز|هالوجين|غاز نبيل|لانثانيدات|أكتينيدات|خصائص مجهولة",
+es:"Tabla periódica de los elementos|Toca un elemento para ver su átomo y propiedades.|Nombre, símbolo o número|Color por categoría|Estado de la materia|Electronegatividad|Masa atómica|Punto de fusión|Densidad|Comparar|Temperatura|Todos|Sólido|Líquido|Gas|Desconocido|Número atómico|Categoría|Periodo|Grupo|Bloque|Protones / electrones|Capas|Configuración electrónica|Punto de ebullición|Estado a 25°C|Cerrar|Anterior|Siguiente|Añadir a comparar|Quitar|Borrar|Elige al menos dos elementos (máximo tres).|Radiactivo: sin isótopos estables.|Gris: sólido, azul: líquido, rojo: gas|Azul es el mínimo, rojo el máximo.|Metal alcalino|Alcalinotérreo|Metal de transición|Metal del bloque p|Metaloide|No metal|Halógeno|Gas noble|Lantánido|Actínido|Propiedades desconocidas",
+fr:"Tableau périodique des éléments|Touchez un élément pour voir son atome et ses propriétés.|Nom, symbole ou numéro|Couleur par catégorie|État de la matière|Électronégativité|Masse atomique|Point de fusion|Densité|Comparer|Température|Tous|Solide|Liquide|Gaz|Inconnu|Numéro atomique|Catégorie|Période|Groupe|Bloc|Protons / électrons|Couches|Configuration électronique|Point d’ébullition|État à 25°C|Fermer|Précédent|Suivant|Comparer aussi|Retirer|Effacer|Choisissez au moins deux éléments (trois maximum).|Radioactif : aucun isotope stable.|Gris : solide, bleu : liquide, rouge : gaz|Bleu : minimum, rouge : maximum.|Métal alcalin|Alcalino-terreux|Métal de transition|Métal pauvre|Métalloïde|Non-métal|Halogène|Gaz noble|Lanthanide|Actinide|Propriétés inconnues"};
+const NM={
+en:"Hydrogen Helium Lithium Beryllium Boron Carbon Nitrogen Oxygen Fluorine Neon Sodium Magnesium Aluminium Silicon Phosphorus Sulfur Chlorine Argon Potassium Calcium Scandium Titanium Vanadium Chromium Manganese Iron Cobalt Nickel Copper Zinc Gallium Germanium Arsenic Selenium Bromine Krypton Rubidium Strontium Yttrium Zirconium Niobium Molybdenum Technetium Ruthenium Rhodium Palladium Silver Cadmium Indium Tin Antimony Tellurium Iodine Xenon Caesium Barium Lanthanum Cerium Praseodymium Neodymium Promethium Samarium Europium Gadolinium Terbium Dysprosium Holmium Erbium Thulium Ytterbium Lutetium Hafnium Tantalum Tungsten Rhenium Osmium Iridium Platinum Gold Mercury Thallium Lead Bismuth Polonium Astatine Radon Francium Radium Actinium Thorium Protactinium Uranium Neptunium Plutonium Americium Curium Berkelium Californium Einsteinium Fermium Mendelevium Nobelium Lawrencium Rutherfordium Dubnium Seaborgium Bohrium Hassium Meitnerium Darmstadtium Roentgenium Copernicium Nihonium Flerovium Moscovium Livermorium Tennessine Oganesson",
+es:"Hidrógeno Helio Litio Berilio Boro Carbono Nitrógeno Oxígeno Flúor Neón Sodio Magnesio Aluminio Silicio Fósforo Azufre Cloro Argón Potasio Calcio Escandio Titanio Vanadio Cromo Manganeso Hierro Cobalto Níquel Cobre Zinc Galio Germanio Arsénico Selenio Bromo Kriptón Rubidio Estroncio Itrio Circonio Niobio Molibdeno Tecnecio Rutenio Rodio Paladio Plata Cadmio Indio Estaño Antimonio Telurio Yodo Xenón Cesio Bario Lantano Cerio Praseodimio Neodimio Prometio Samario Europio Gadolinio Terbio Disprosio Holmio Erbio Tulio Iterbio Lutecio Hafnio Tantalio Wolframio Renio Osmio Iridio Platino Oro Mercurio Talio Plomo Bismuto Polonio Astato Radón Francio Radio Actinio Torio Protactinio Uranio Neptunio Plutonio Americio Curio Berkelio Californio Einstenio Fermio Mendelevio Nobelio Lawrencio Rutherfordio Dubnio Seaborgio Bohrio Hasio Meitnerio Darmstatio Roentgenio Copernicio Nihonio Flerovio Moscovio Livermorio Teneso Oganesón",
+fr:"Hydrogène Hélium Lithium Béryllium Bore Carbone Azote Oxygène Fluor Néon Sodium Magnésium Aluminium Silicium Phosphore Soufre Chlore Argon Potassium Calcium Scandium Titane Vanadium Chrome Manganèse Fer Cobalt Nickel Cuivre Zinc Gallium Germanium Arsenic Sélénium Brome Krypton Rubidium Strontium Yttrium Zirconium Niobium Molybdène Technétium Ruthénium Rhodium Palladium Argent Cadmium Indium Étain Antimoine Tellure Iode Xénon Césium Baryum Lanthane Cérium Praséodyme Néodyme Prométhium Samarium Europium Gadolinium Terbium Dysprosium Holmium Erbium Thulium Ytterbium Lutécium Hafnium Tantale Tungstène Rhénium Osmium Iridium Platine Or Mercure Thallium Plomb Bismuth Polonium Astate Radon Francium Radium Actinium Thorium Protactinium Uranium Neptunium Plutonium Américium Curium Berkélium Californium Einsteinium Fermium Mendélévium Nobélium Lawrencium Rutherfordium Dubnium Seaborgium Bohrium Hassium Meitnérium Darmstadtium Roentgenium Copernicium Nihonium Flérovium Moscovium Livermorium Tennesse Oganesson",
+ar:"هيدروجين هيليوم ليثيوم بيريليوم بورون كربون نيتروجين أكسجين فلور نيون صوديوم مغنيسيوم ألومنيوم سيليكون فوسفور كبريت كلور أرغون بوتاسيوم كالسيوم سكانديوم تيتانيوم فاناديوم كروم منغنيز حديد كوبالت نيكل نحاس زنك غاليوم جرمانيوم زرنيخ سيلينيوم بروم كريبتون روبيديوم سترونتيوم إتريوم زركونيوم نيوبيوم موليبدنوم تكنيشيوم روثينيوم روديوم بالاديوم فضة كادميوم إنديوم قصدير أنتيمون تيلوريوم يود زينون سيزيوم باريوم لانثانوم سيريوم براسيوديميوم نيوديميوم بروميثيوم ساماريوم يوروبيوم غادولينيوم تربيوم ديسبروسيوم هولميوم إربيوم ثوليوم إتيربيوم لوتيتيوم هافنيوم تانتالوم تنغستن رينيوم أوزميوم إريديوم بلاتين ذهب زئبق ثاليوم رصاص بزموت بولونيوم أستاتين رادون فرانسيوم راديوم أكتينيوم ثوريوم بروتكتينيوم يورانيوم نبتونيوم بلوتونيوم أمريسيوم كوريوم بركيليوم كاليفورنيوم أينشتاينيوم فيرميوم مندليفيوم نوبليوم لورنسيوم رذرفورديوم دوبنيوم سيبورغيوم بوريوم هاسيوم مايتنريوم دارمشتاتيوم رونتغينيوم كوبرنيسيوم نيهونيوم فليروفيوم موسكوفيوم ليفرموريوم تينيسين أوغانيسون"};
+for(const k in L)L[k]=L[k].split("|");for(const k in NM)NM[k]=NM[k].split(" ");
+let lang="fa";const tr=s=>lang=="fa"?s:L[lang][K.indexOf(s)]||s;
+const E=D.map((d,i)=>({z:i+1,d,s:d[0],get n(){return lang=="fa"?d[1]:NM[lang][i]},c:cat(i+1),p:pos(i+1)}));
+const $=id=>document.getElementById(id),fa=x=>x.toLocaleString({fa:"fa-IR",ar:"ar-EG"}[lang]||lang,{useGrouping:false});
+let T=298,filt="",cmp=[];
+const state=e=>{const m=+e.d[4],b=+e.d[5];if(e.z==2)return T<4.2?"مایع":"گاز";if(b&&T>=b)return"گاز";if(m&&T<m)return"جامد";if(m&&(b||T<m+1))return"مایع";return"نامشخص"};
+const SC={"جامد":"#8a94a6","مایع":"#3b9fe0","گاز":"#e8554e","نامشخص":"#777"};
+function paint(){const m=$("mode").value,q=$("q").value.trim().toLowerCase();
+const vals=E.map(e=>parseFloat(e.d[m])).filter(v=>!isNaN(v)),lo=Math.min(...vals),hi=Math.max(...vals);
+E.forEach(e=>{let col=C[e.c][1];if(m=="state")col=SC[state(e)];else if(m!="cat"){const v=parseFloat(e.d[m]);col=isNaN(v)?"#777":`hsl(${220-220*(v-lo)/(hi-lo)} 75% 50%)`}
+e.b.style.setProperty("--c",col);
+e.b.classList.toggle("off",!!((filt&&e.c!=filt)||(q&&!(String(e.z)==q||e.s.toLowerCase()==q||[e.d[1],...Object.values(NM).map(a=>a[e.z-1])].some(n=>n.toLowerCase().includes(q))))));
+e.b.classList.toggle("sel",cmp.includes(e))});
+$("legend").textContent=m=="state"?tr("خاکستری: جامد، آبی: مایع، قرمز: گاز"):m!="cat"?tr("آبی کمترین و قرمز بیشترین مقدار است."):"";
+$("tv").textContent=fa(T)+" K ("+fa(T-273)+" °C)";
+$("cmpBtn").textContent=`${tr("مقایسه")} (${fa(cmp.length)})`}
+const v=(x,u="")=>x?`<bdi dir="ltr">${x} ${u}</bdi>`:tr("نامشخص");
+const rows=e=>[["عدد اتمی",fa(e.z)],["جرم اتمی",v(e.d[2],"u")],["دسته",tr(C[e.c][0])],["دوره",fa(e.p[2])],["گروه",e.p[3]?fa(e.p[3]):"f"],["بلوک",e.z==2?"s":["ln","ac"].includes(e.c)?"f":e.p[1]<3?"s":e.p[1]>12?"p":"d"],["پروتون / الکترون",fa(e.z)],["لایه‌ها",`<bdi dir="ltr">${conf(e.z)[1].join(", ")}</bdi>`],["آرایش الکترونی",`<bdi dir="ltr">${conf(e.z)[0]}</bdi>`],["الکترونگاتیوی",v(e.d[3])],["نقطه ذوب",v(e.d[4],"K")],["نقطه جوش",v(e.d[5],"K")],["چگالی",v(e.d[6],"g/cm³")],["حالت در ۲۵°C",(t=>{const o=T;T=t;const s=state(e);T=o;return tr(s)})(298)]].map(r=>[tr(r[0]),r[1]]);
+function atom(e){const sh=conf(e.z)[1],col=C[e.c][1];
+let s=`<div class="atom"><div style="display:inline-block;min-width:110px;padding:4px 18px;border-radius:18px;border:2px solid ${col};background:color-mix(in srgb,${col} 25%,var(--card));box-shadow:0 0 24px ${col}88;line-height:1.4"><small>${fa(e.z)}</small><div style="font-size:2.6rem;font-weight:900"><bdi dir="ltr">${e.s}</bdi></div><small><bdi dir="ltr">${e.d[2]}</bdi></small></div><svg viewBox="-135 -135 270 270" role="img" aria-label="${e.n}"><defs><radialGradient id="p" cx=".35" cy=".3"><stop stop-color="#ffb4a8"/><stop offset="1" stop-color="#d63c32"/></radialGradient><radialGradient id="u" cx=".35" cy=".3"><stop stop-color="#cfe0ff"/><stop offset="1" stop-color="#52689a"/></radialGradient></defs>`;
+sh.forEach((n,i)=>{const r=34+i*15;s+=`<circle r="${r}" fill="none" stroke="${col}" stroke-opacity=".4" stroke-width="1.2"/><g class="orb" style="animation-duration:${5+i*3}s;animation-direction:${i%2?"reverse":"normal"}">`;
+for(let j=0;j<n;j++){const a=j/n*6.283+i;s+=`<circle class="e" cx="${r*Math.cos(a)}" cy="${r*Math.sin(a)}" r="3.2"/>`}s+="</g>"});
+const k=Math.min(e.z*2,44);for(let j=k-1;j>=0;j--){const r=19*Math.sqrt(j/k),a=j*2.4;s+=`<circle cx="${r*Math.cos(a)}" cy="${r*Math.sin(a)}" r="5" fill="url(#${j%2?"u":"p"})"/>`}
+return s+`<circle r="26" fill="none" stroke="${col}" stroke-width="2" style="filter:drop-shadow(0 0 6px ${col})"/></svg><br><button onclick="v3(this,${e.z})">2D / 3D</button><p><bdi dir="ltr">${sh.join(" - ")}</bdi></p></div>`}
+const dlg=$("dlg"),close=()=>`<button onclick="shut()">${tr("بستن")}</button>`;
+function show(z){const e=E[z-1];dlg.style.setProperty("--c",C[e.c][1]);dlg.innerHTML=`<div class="bar">${close()}<button id="pv"${z<2?" disabled":""}>${tr("قبلی")}</button><button id="nx"${z>117?" disabled":""}>${tr("بعدی")}</button><button id="ad">${tr(cmp.includes(e)?"حذف از مقایسه":"افزودن به مقایسه")}</button></div>
+<h2>${e.n} (<bdi>${e.s}</bdi>)</h2>${atom(e)}${lang=="fa"?`<p>${DS[z-1]}</p><p>${C[e.c][2]}</p>${N[e.s]?`<p class="tip">نکته: ${N[e.s]}</p>`:""}`:""}${z>83||z==43||z==61?`<p class="tip">${tr("پرتوزا: ایزوتوپ پایدار ندارد.")}</p>`:""}
+<table>${rows(e).map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`;
+if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+$("pv").onclick=()=>show(z-1);$("nx").onclick=()=>show(z+1);
+$("ad").onclick=()=>{cmp=cmp.includes(e)?cmp.filter(x=>x!=e):[...cmp,e].slice(-3);paint();show(z)}}
+$("cmpBtn").onclick=()=>{let h=`<div class="bar">${close()}<button id="cl">${tr("پاک کردن")}</button></div>`;
+if(cmp.length<2)h+=`<p>${tr("دست‌کم دو عنصر انتخاب کنید (حداکثر سه).")}</p>`;
+else{const R=cmp.map(rows);h+=`<div class="scroll"><table><tr><th></th>${cmp.map(e=>`<th>${e.n}</th>`).join("")}</tr>${R[0].map((r,i)=>{const k={1:2,9:3,10:4,11:5,12:6}[i],max=k&&Math.max(...cmp.map(e=>parseFloat(e.d[k].replace("[",""))||0));return`<tr><th>${r[0]}</th>${cmp.map((e,j)=>`<td>${R[j][i][1]}${max?`<div class="meter" style="width:${100*(parseFloat(e.d[k].replace("[",""))||0)/max}%"></div>`:""}</td>`).join("")}</tr>`}).join("")}</table></div>`}
+dlg.innerHTML=h;dlg.showModal();$("cl").onclick=()=>{cmp=[];paint();shut()}};
+E.forEach(e=>{const b=e.b=document.createElement("button");b.className="el";b.style.gridArea=`${e.p[0]}/${e.p[1]}`;b.title=e.n;b.innerHTML=`<small>${fa(e.z)}</small><b>${e.s}</b><small>${e.n}</small>`;b.onclick=()=>show(e.z);$("grid").append(b)});
+["",...Object.keys(C)].forEach(k=>{const b=document.createElement("button");b.className="chip"+(k?"":" on");b.dataset.k=k?C[k][0]:"همه";b.textContent=b.dataset.k;b.style.setProperty("--c",k?C[k][1]:"#888");b.onclick=()=>{filt=k;[...$("cats").children].forEach(x=>x.classList.toggle("on",x==b));paint()};$("cats").append(b)});
+$("q").oninput=$("mode").onchange=paint;
+$("t").oninput=e=>{T=+e.target.value;$("mode").value="state";paint()};
+function shut(){if(!dlg.open||dlg.classList.contains("closing"))return;dlg.classList.add("closing");setTimeout(()=>{dlg.classList.remove("closing");dlg.close()},250)}
+dlg.addEventListener("cancel",e=>{e.preventDefault();shut()});
+dlg.addEventListener("click",e=>{const r=dlg.getBoundingClientRect();if(e.target==dlg&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))shut()});
+function relang(){lang=$("lang").value;const h=document.documentElement;h.lang=lang;h.dir=lang=="fa"||lang=="ar"?"rtl":"ltr";
+document.title=document.querySelector("h1").textContent=tr(K[0]);$("intro").textContent=tr(K[1]);$("q").placeholder=tr(K[2]);[...$("mode").options].forEach((o,i)=>o.textContent=tr(K[3+i]));$("tl").textContent=tr("دما");
+[...$("cats").children].forEach(b=>b.textContent=tr(b.dataset.k));
+E.forEach(e=>{e.b.title=e.n;e.b.innerHTML=`<small>${fa(e.z)}</small><b>${e.s}</b><small>${e.n}</small>`});paint();try{localStorage.lang=lang}catch(x){}}
+$("lang").onchange=relang;
+$("theme").onclick=()=>{const h=document.documentElement,dark=h.dataset.theme?h.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;h.dataset.theme=dark?"light":"dark";try{localStorage.theme=h.dataset.theme}catch(x){}};
+E.forEach(e=>e.b.style.animationDelay=(e.p[0]+e.p[1])*30+"ms");
+try{if(localStorage.theme)document.documentElement.dataset.theme=localStorage.theme;if(localStorage.lang)$("lang").value=localStorage.lang}catch(x){}
+relang();
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,glow=document.createElement("div");glow.className="fx";glow.id="glow";document.body.append(glow);
+addEventListener("pointermove",e=>{if(e.pointerType=="mouse")glow.style.transform=`translate(${e.clientX}px,${e.clientY}px)`},{passive:true});
+$("grid").addEventListener("click",e=>{const b=e.target.closest(".el");if(!b)return;const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+dlg.style.setProperty("--x",x-innerWidth/2+"px");dlg.style.setProperty("--y",y-innerHeight/2+"px");
+if(calm)return;for(let i=0;i<12;i++){const p=document.createElement("i"),a=i/12*6.283;p.className="fx";p.style.cssText=`width:7px;height:7px;margin:-3px;background:${b.style.getPropertyValue("--c")}`;document.body.append(p);
+p.animate([{transform:`translate(${x}px,${y}px)`},{transform:`translate(${x+60*Math.cos(a)}px,${y+60*Math.sin(a)}px) scale(0)`}],{duration:600,easing:"cubic-bezier(.16,1,.3,1)"}).onfinish=()=>p.remove()}},true);
+$("cmpBtn").addEventListener("click",()=>{dlg.style.removeProperty("--x");dlg.style.removeProperty("--y")},true);
+function v3(btn,z){const box=btn.parentNode,svg=box.querySelector("svg"),old=box.querySelector("canvas");
+if(old){old.remove();svg.style.display="";return}
+svg.style.display="none";const cv=document.createElement("canvas");box.insertBefore(cv,btn);cv.width=cv.height=640;
+const g=cv.getContext("2d"),col=C[E[z-1].c][1],sh=conf(z)[1],R=42+(sh.length-1)*16;
+let ry=.5,rx=-.4,drag=null,t=0;
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+cv.onpointerup=cv.onpointercancel=()=>drag=null;
+cv.onpointermove=e=>{if(!drag)return;ry+=(e.clientX-drag[0])*.01;rx+=(e.clientY-drag[1])*.01;drag=[e.clientX,e.clientY]};
+const rot=(x,y,z,a,b)=>{const X=x*Math.cos(a)+z*Math.sin(a),Z=z*Math.cos(a)-x*Math.sin(a);return[X,y*Math.cos(b)-Z*Math.sin(b),y*Math.sin(b)+Z*Math.cos(b)]};
+const pr=p=>{const q=rot(...p,ry,rx),f=420/(420+q[2]),k=f*300/(R+14);return[320+q[0]*k,320+q[1]*k,q[2],f*300/(R+14)]};
+const ball=(p,r,c)=>{const[x,y,,k]=p,s=r*k,gr=g.createRadialGradient(x-s*.35,y-s*.35,s*.1,x,y,s);gr.addColorStop(0,"#fff");gr.addColorStop(.35,c);gr.addColorStop(1,"#111");g.fillStyle=gr;g.beginPath();g.arc(x,y,s,0,7);g.fill()};
+const n=Math.min(z*2,60),nuc=[...Array(n)].map((_,j)=>{const y=1-2*(j+.5)/n,r=Math.sqrt(1-y*y),a=j*2.4,s=n<3?5:14*(j%3?1:.7);return[s*r*Math.cos(a),s*y,s*r*Math.sin(a),j%2?"#6b83c4":"#e8554e"]});
+(function draw(){if(!cv.isConnected||!dlg.open)return;
+g.clearRect(0,0,640,640);if(!drag&&!calm){ry+=.006}if(!calm)t+=.016;
+const items=nuc.map(a=>({p:pr(a.slice(0,3)),r:6,c:a[3]}));
+sh.forEach((m,i)=>{const r=42+i*16,at=a=>pr(rot(r*Math.cos(a),0,r*Math.sin(a),i*1.3,i*.9+.35));
+g.strokeStyle=col+"66";g.lineWidth=2;g.beginPath();for(let k=0;k<=60;k++){const p=at(k/60*6.283);k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])}g.stroke();
+for(let j=0;j<m;j++){const a=j/m*6.283+t*(2.2/(i+1));for(let k=3;k>=0;k--)items.push({p:at(a-k*.07),r:3.6-k*.8,c:col})}});
+items.sort((a,b)=>b.p[2]-a.p[2]).forEach(o=>ball(o.p,o.r,o.c));requestAnimationFrame(draw)})()}
+const DS=`گازی بی‌رنگ و سبک‌ترین عنصر؛ در ساخت آمونیاک و سلول سوختی به کار می‌رود.
+گاز نجیب سبک و نسوز که از چاه‌های گاز طبیعی به دست می‌آید.
+فلزی نقره‌ای و نرم که روی آب شناور می‌ماند.
+فلزی سبک و سخت برای قطعات هوافضا.
+عنصری سخت و تیره که در شوینده‌ها و مواد نسوز کاربرد دارد.
+می‌تواند زنجیرهای بلند بسازد و پایه‌ی شیمی آلی است.
+گازی کم‌واکنش؛ مایع آن برای انجماد سریع استفاده می‌شود.
+گازی که سوختن را ممکن می‌کند و فراوان‌ترین عنصر پوسته‌ی زمین است.
+گازی زرد کم‌رنگ و بسیار خورنده.
+گازی بی‌رنگ و بی‌واکنش که از هوای مایع جدا می‌شود.
+فلزی آن‌قدر نرم که با چاقو بریده می‌شود و زیر نفت نگهداری می‌شود.
+فلزی سبک که با نور سفید خیره‌کننده می‌سوزد.
+فلزی سبک و مقاوم در برابر خوردگی، مناسب بسته‌بندی و هواپیما.
+شبه‌فلزی که بخش اصلی شن و شیشه را می‌سازد.
+دگرشکل سفید آن خودبه‌خود آتش می‌گیرد؛ در کود مصرف می‌شود.
+جامدی زرد که در تولید سولفوریک اسید و لاستیک به کار می‌رود.
+گازی زرد-سبز و سمی که در ساخت PVC هم کاربرد دارد.
+گاز محافظ در جوشکاری و لامپ‌ها.
+فلزی نرم و بسیار فعال؛ نمک‌هایش کود مهمی هستند.
+در آهک، گچ و سیمان فراوان است.
+فلزی سبک که آلیاژ آلومینیم را محکم می‌کند.
+فلزی نقره‌ای با استحکام بالا نسبت به وزن.
+فولاد را سخت و مقاوم می‌کند.
+فلزی براق و سخت که در آبکاری استفاده می‌شود.
+برای ساخت فولاد محکم و باتری ضروری است.
+پرمصرف‌ترین فلز و اساس فولاد.
+فلزی مغناطیسی در باتری‌ها؛ رنگ آبی شیشه از ترکیبات آن است.
+در سکه، فولاد ضدزنگ و باتری به کار می‌رود.
+فلزی سرخ‌فام که از نخستین فلزهای مورد استفاده‌ی انسان است.
+فلزی آبی-سفید و لازم برای دستگاه ایمنی بدن.
+در LED و تراشه‌های پرسرعت کاربرد دارد.
+نیمه‌رسانایی که در فیبر نوری و اپتیک فروسرخ استفاده می‌شود.
+شبه‌فلزی سمی که در نیمه‌رساناها هم به کار می‌رود.
+رسانایی آن با نور زیاد می‌شود؛ برای بدن به مقدار کم لازم است.
+مایعی سرخ‌قهوه‌ای با بوی تند و خفه‌کننده.
+گاز نجیبی که در برخی لامپ‌ها و لیزرها استفاده می‌شود.
+فلزی بسیار فعال که در ساعت‌های اتمی نیز کاربرد دارد.
+رنگ سرخ آتش‌بازی از ترکیبات آن است.
+در لیزرها و فسفرهای نمایشگر به کار می‌رود.
+مقاوم در برابر گرما و خوردگی؛ در راکتور هسته‌ای و سرامیک.
+در آلیاژها و آهنرباهای ابررسانا استفاده می‌شود.
+فولاد را در دمای بالا محکم نگه می‌دارد.
+نخستین عنصری که به‌صورت ساختگی تولید شد؛ در پزشکی هسته‌ای.
+کاتالیزور و سخت‌کننده‌ی آلیاژهای پلاتین.
+فلزی بسیار براق و کمیاب در مبدل کاتالیستی خودرو.
+می‌تواند حجم زیادی هیدروژن جذب کند.
+فلزی گران‌بها برای جواهر، آینه و مدارهای برقی.
+فلزی سمی که در برخی باتری‌ها و رنگدانه‌ها استفاده شده است.
+در صفحه‌های لمسی به‌صورت اکسید رسانای شفاف کاربرد دارد.
+در لحیم و روکش قوطی کنسرو استفاده می‌شود.
+در مواد ضدآتش و باتری سربی به کار می‌رود.
+شبه‌فلزی که در پنل خورشیدی و آلیاژها استفاده می‌شود.
+جامدی تیره که بخار بنفش می‌دهد و ضدعفونی‌کننده است.
+گاز نجیب سنگین که در بیهوشی هم قابل استفاده است.
+فلزی طلایی و نرم که در روز گرم ذوب می‌شود.
+ترکیب سولفات آن در عکس‌برداری گوارش به کار می‌رود.
+سرگروه لانتانیدها؛ در عدسی دوربین استفاده می‌شود.
+در سنگ فندک و صیقل شیشه کاربرد دارد.
+به شیشه‌ی عینک جوشکاری رنگ و محافظت می‌دهد.
+در موتور خودرو برقی و هدفون به‌صورت آهنربا حضور دارد.
+عنصری پرتوزا و کمیاب که در باتری هسته‌ای استفاده شده است.
+در آهنرباهای مقاوم به گرما به کار می‌رود.
+نور سرخ نمایشگرها و نشانه‌های امنیتی اسکناس.
+ترکیباتش ماده‌ی حاجب تصویربرداری MRI هستند.
+نور سبز در لامپ‌ها و نمایشگرها.
+آهنرباهای توربین بادی را در گرما پایدار می‌کند.
+خاصیت مغناطیسی بسیار قوی دارد و در لیزر پزشکی به کار می‌رود.
+در تقویت‌کننده‌های فیبر نوری استفاده می‌شود.
+در دستگاه‌های کوچک پرتو ایکس کاربرد دارد.
+در لیزرها و ساعت‌های اتمی دقیق استفاده می‌شود.
+در آشکارسازهای اسکن PET کاربرد دارد.
+نوترون را خوب جذب می‌کند و در میله‌ی کنترل راکتور است.
+فلزی سازگار با بدن؛ در خازن‌های کوچک و ایمپلنت.
+در ابزار برش و رشته‌ی لامپ استفاده می‌شود.
+فلزی بسیار کمیاب برای پره‌ی موتور جت.
+در آلیاژهای بسیار سخت مانند نوک قلم به کار می‌رود.
+بسیار مقاوم در برابر خوردگی؛ لایه‌ی غنی از آن نشانه‌ی برخورد سیارک است.
+فلزی گران‌بها در جواهر و تجهیزات آزمایشگاه.
+فلزی زرد و ارزشمند برای جواهر، ذخیره‌ی مالی و الکترونیک.
+در دماسنج‌های قدیمی استفاده می‌شد.
+فلزی بسیار سمی که زمانی در سم موش کاربرد داشت.
+فلزی سنگین و نرم که در باتری خودرو مصرف می‌شود.
+بلورهای رنگین‌کمانی می‌سازد و در داروی معده هست.
+عنصری بسیار پرتوزا که ماری و پیر کوری کشف کردند.
+یکی از کمیاب‌ترین عنصرهای طبیعی زمین.
+گاز پرتوزایی که می‌تواند در زیرزمین خانه‌ها جمع شود.
+فلزی بسیار ناپایدار با نیمه‌عمر چند دقیقه.
+در تاریکی می‌درخشد؛ زمانی در رنگ عقربه‌ی ساعت بود.
+سرگروه آکتینیدها؛ در پژوهش درمان سرطان.
+گزینه‌ای برای سوخت هسته‌ای آینده.
+عنصری کمیاب و پرتوزا، بیشتر برای پژوهش.
+سنگین‌ترین عنصری که به مقدار زیاد در طبیعت یافت می‌شود.
+نخستین عنصر ساختگی پس از اورانیم.
+در راکتور ساخته می‌شود و در سلاح و سوخت هسته‌ای کاربرد دارد.
+عنصر ساختگی که در چشمه‌های صنعتی پرتو استفاده می‌شود.
+به افتخار ماری و پیر کوری نام‌گذاری شد.
+نامش از شهر برکلی گرفته شده است.
+چشمه‌ی قوی نوترون برای راه‌اندازی راکتور.
+نخستین بار در بقایای انفجار هسته‌ای شناسایی شد.
+به افتخار انریکو فرمی نام‌گذاری شد.
+نخستین بار تنها چند اتم از آن ساخته شد.
+به افتخار آلفرد نوبل نام‌گذاری شد.
+به افتخار ارنست لارنس، مخترع سیکلوترون.
+به افتخار ارنست رادرفورد، کاشف هسته‌ی اتم.
+نامش از شهر دوبنا در روسیه است.
+به افتخار گلن سیبورگ نام‌گذاری شد.
+به افتخار نیلز بور نام‌گذاری شد.
+نامش از ایالت هسن آلمان گرفته شده است.
+به افتخار لیزه مایتنر، از پیشگامان شکافت هسته‌ای.
+نامش از شهر دارمشتات آلمان است.
+به افتخار رونتگن، کاشف پرتو ایکس.
+به افتخار کوپرنیک، ستاره‌شناس بزرگ.
+نامش از «نیهون» به معنی ژاپن است.
+به افتخار آزمایشگاه فلروف نام‌گذاری شد.
+نامش از منطقه‌ی مسکو گرفته شده است.
+به افتخار آزمایشگاه لیورمور آمریکا.
+نامش از ایالت تنسی گرفته شده است.
+به افتخار یوری اوگانسیان، فیزیک‌دان هسته‌ای.`.split("\n");
+</script></body></html>
