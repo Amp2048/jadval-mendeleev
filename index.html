@@ -74,19 +74,38 @@ input[type=range]{accent-color:#8b5cf6;flex:1;max-width:340px;padding:0}
 .chip:not(.on){background:color-mix(in srgb,var(--c) 18%,var(--card))}
 *{scrollbar-width:thin;scrollbar-color:#8b5cf6 transparent}
 .atom canvas{display:block;margin:8px auto;width:min(320px,100%);aspect-ratio:1;touch-action:none;cursor:grab;border-radius:50%;background:radial-gradient(circle,#1e1b4b,#000 70%);animation:in .6s}
-</style></head><body>
+.orbx{display:inline-block;margin:3px;text-align:center}.orbx small{display:block}.orbx i{display:inline-block;width:24px;height:28px;border:1px solid var(--line);font-style:normal;font-size:12px}
+footer{text-align:center;padding:24px 0 8px}footer a{display:inline-flex;align-items:center;gap:6px;margin:6px 10px;color:var(--ink)}
+.more{margin:10px 0;padding:10px 14px;border-radius:16px;border-inline-start:5px solid var(--c);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,var(--card)),var(--card))}
+dialog h2{text-shadow:0 0 18px var(--c)}
+h1{filter:drop-shadow(0 0 14px #8b5cf666)}
+footer{border-top:2px solid;border-image:linear-gradient(90deg,transparent,#8b5cf6,#3b9fe0,transparent) 1;margin-top:20px}
+.chip.on{box-shadow:0 0 16px #8b5cf688}
+@supports (appearance:base-select){
+select,select::picker(select){appearance:base-select}
+select{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;min-width:130px}
+select::picker(select){border:1px solid #8b5cf6;border-radius:22px;padding:8px;margin-block:6px;background:var(--card);color:var(--ink);box-shadow:0 14px 40px #8b5cf655;opacity:0;transform:translateY(-8px) scale(.96);transition:opacity .25s,transform .25s,overlay .25s allow-discrete,display .25s allow-discrete}
+select:open::picker(select){opacity:1;transform:none}
+@starting-style{select:open::picker(select){opacity:0;transform:translateY(-8px) scale(.96)}}
+select option{border-radius:14px;padding:10px 14px;gap:10px;cursor:pointer}
+select option:hover,select option:focus-visible{background:#8b5cf630}
+select option:checked{background:linear-gradient(135deg,#8b5cf655,#3b9fe055);font-weight:700}
+}
+</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="icon-192.png"></head><body>
 <h1>جدول تناوبی عنصرها</h1>
 <p id="intro">روی هر عنصر بزنید تا شکل اتم، ویژگی‌ها و نکته‌هایش را ببینید.</p>
 <div class="bar"><select id="lang" aria-label="Language"><option value="fa">فارسی</option><option value="en">English</option><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option></select><button id="theme" aria-label="Theme">⚫ / ⚪</button></div>
 <div class="bar">
 <input id="q" placeholder="نام، نماد یا عدد اتمی" aria-label="جستجو">
 <select id="mode" aria-label="رنگ‌بندی"><option value="cat">رنگ بر اساس دسته</option><option value="state">حالت ماده</option><option value="3">الکترونگاتیوی</option><option value="2">جرم اتمی</option><option value="4">نقطه ذوب</option><option value="6">چگالی</option></select>
-<button id="cmpBtn">مقایسه (۰)</button></div>
+<button id="cmpBtn">مقایسه (۰)</button><button id="qz">🎯 Quiz</button><button id="fc">🃏 Flashcards</button></div>
 <div class="bar"><label for="t"><span id="tl">دما</span>: <b id="tv"></b></label><input type="range" id="t" min="0" max="6000" value="298"></div>
+<div class="bar"><button id="lv">🏆 Quiz+</button><button id="tr">📊</button><button id="mm">⚖️ g/mol</button><button id="fv">★</button></div>
 <div class="bar" id="cats"></div>
 <p id="legend"></p>
 <div class="wrap"><div id="grid"></div></div>
 <dialog id="dlg"></dialog>
+<footer><p><b>Periodic Table – AMP2048</b><br>Developer: Amirhafez Mohammadi</p><a href="https://github.com/Amp2048" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="22" height="22" fill="currentColor" aria-hidden="true" style="margin:0"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> GitHub: Amp2048</a><a href="https://github.com/Amp2048/jadval-mendeleev" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="22" height="22" fill="currentColor" aria-hidden="true" style="margin:0"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> jadval-mendeleev</a></footer>
 <script>
 const D="H,هیدروژن,1.008,2.20,14,20,0.00009;He,هلیم,4.0026,,,4.2,0.00018;Li,لیتیم,6.94,0.98,454,1603,0.534;Be,بریلیم,9.012,1.57,1560,2742,1.85;B,بور,10.81,2.04,2349,4200,2.34;C,کربن,12.011,2.55,3823,4098,2.27;N,نیتروژن,14.007,3.04,63,77,0.00125;O,اکسیژن,15.999,3.44,54,90,0.00143;F,فلوئور,18.998,3.98,53,85,0.0017;Ne,نئون,20.180,,25,27,0.0009;Na,سدیم,22.990,0.93,371,1156,0.97;Mg,منیزیم,24.305,1.31,923,1363,1.74;Al,آلومینیم,26.982,1.61,933,2743,2.70;Si,سیلیسیم,28.085,1.90,1687,3538,2.33;P,فسفر,30.974,2.19,317,554,1.82;S,گوگرد,32.06,2.58,388,718,2.07;Cl,کلر,35.45,3.16,172,239,0.0032;Ar,آرگون,39.95,,84,87,0.0018;K,پتاسیم,39.098,0.82,337,1032,0.86;Ca,کلسیم,40.078,1.00,1115,1757,1.55;Sc,اسکاندیم,44.956,1.36,1814,3109,2.99;Ti,تیتانیم,47.867,1.54,1941,3560,4.51;V,وانادیم,50.942,1.63,2183,3680,6.0;Cr,کروم,51.996,1.66,2180,2944,7.15;Mn,منگنز,54.938,1.55,1519,2334,7.3;Fe,آهن,55.845,1.83,1811,3134,7.87;Co,کبالت,58.933,1.88,1768,3200,8.86;Ni,نیکل,58.693,1.91,1728,3003,8.9;Cu,مس,63.546,1.90,1358,2835,8.96;Zn,روی,65.38,1.65,693,1180,7.14;Ga,گالیم,69.723,1.81,303,2676,5.91;Ge,ژرمانیم,72.630,2.01,1211,3106,5.32;As,آرسنیک,74.922,2.18,,887,5.73;Se,سلنیم,78.971,2.55,494,958,4.81;Br,برم,79.904,2.96,266,332,3.10;Kr,کریپتون,83.798,3.00,116,120,0.0037;Rb,روبیدیم,85.468,0.82,312,961,1.53;Sr,استرانسیم,87.62,0.95,1050,1655,2.64;Y,ایتریم,88.906,1.22,1799,3609,4.47;Zr,زیرکونیم,91.224,1.33,2128,4682,6.52;Nb,نیوبیم,92.906,1.6,2750,5017,8.57;Mo,مولیبدن,95.95,2.16,2896,4912,10.2;Tc,تکنسیم,[97],1.9,2430,4538,11;Ru,روتنیم,101.07,2.2,2607,4423,12.1;Rh,رودیم,102.91,2.28,2237,3968,12.4;Pd,پالادیم,106.42,2.20,1828,3236,12.0;Ag,نقره,107.87,1.93,1235,2435,10.5;Cd,کادمیم,112.41,1.69,594,1040,8.69;In,ایندیم,114.82,1.78,430,2345,7.31;Sn,قلع,118.71,1.96,505,2875,7.29;Sb,آنتیموان,121.76,2.05,904,1860,6.68;Te,تلوریم,127.60,2.1,723,1261,6.23;I,ید,126.90,2.66,387,457,4.93;Xe,زنون,131.29,2.6,161,165,0.0059;Cs,سزیم,132.91,0.79,302,944,1.87;Ba,باریم,137.33,0.89,1000,2118,3.62;La,لانتان,138.91,1.10,1193,3737,6.15;Ce,سریم,140.12,1.12,1068,3716,6.77;Pr,پرازئودیمیم,140.91,1.13,1208,3793,6.77;Nd,نئودیمیم,144.24,1.14,1297,3347,7.01;Pm,پرومتیم,[145],,1315,3273,7.26;Sm,ساماریم,150.36,1.17,1345,2067,7.52;Eu,اروپیم,151.96,,1099,1802,5.24;Gd,گادولینیم,157.25,1.20,1585,3546,7.90;Tb,تربیم,158.93,,1629,3503,8.23;Dy,دیسپروزیم,162.50,1.22,1680,2840,8.55;Ho,هولمیم,164.93,1.23,1734,2993,8.80;Er,اربیم,167.26,1.24,1802,3141,9.07;Tm,تولیم,168.93,1.25,1818,2223,9.32;Yb,ایتربیم,173.05,,1097,1469,6.90;Lu,لوتسیم,174.97,1.27,1925,3675,9.84;Hf,هافنیم,178.49,1.3,2506,4876,13.3;Ta,تانتال,180.95,1.5,3290,5731,16.4;W,تنگستن,183.84,2.36,3695,5828,19.3;Re,رنیم,186.21,1.9,3459,5869,20.8;Os,اسمیم,190.23,2.2,3306,5285,22.59;Ir,ایریدیم,192.22,2.20,2719,4403,22.56;Pt,پلاتین,195.08,2.28,2041,4098,21.5;Au,طلا,196.97,2.54,1337,3129,19.3;Hg,جیوه,200.59,2.00,234,630,13.53;Tl,تالیم,204.38,1.62,577,1746,11.8;Pb,سرب,207.2,2.33,601,2022,11.3;Bi,بیسموت,208.98,2.02,545,1837,9.79;Po,پولونیم,[209],2.0,527,1235,9.20;At,آستاتین,[210],2.2,,,;Rn,رادون,[222],,202,211,0.0097;Fr,فرانسیم,[223],0.7,,,;Ra,رادیم,[226],0.9,973,2010,5.0;Ac,آکتینیم,[227],1.1,1323,3471,10;Th,توریم,232.04,1.3,2023,5061,11.7;Pa,پروتاکتینیم,231.04,1.5,1845,,15.4;U,اورانیم,238.03,1.38,1408,4404,19.1;Np,نپتونیم,[237],1.36,917,4447,20.2;Pu,پلوتونیم,[244],1.28,913,3501,19.7;Am,امریسیم,[243],1.3,1449,2880,12;Cm,کوریم,[247],1.3,1618,3383,13.5;Bk,برکلیم,[247],1.3,1259,,14.8;Cf,کالیفرنیم,[251],1.3,1173,,15.1;Es,اینشتینیم,[252],1.3,1133,,;Fm,فرمیم,[257],,,,;Md,مندلیفیم,[258],,,,;No,نوبلیم,[259],,,,;Lr,لارنسیم,[266],,,,;Rf,رادرفوردیم,[267],,,,;Db,دوبنیم,[268],,,,;Sg,سیبورگیم,[269],,,,;Bh,بوریم,[270],,,,;Hs,هاسیم,[269],,,,;Mt,مایتنریم,[278],,,,;Ds,دارمشتادیم,[281],,,,;Rg,رونتگنیم,[282],,,,;Cn,کوپرنیسیم,[285],,,,;Nh,نیهونیم,[286],,,,;Fl,فلروویم,[289],,,,;Mc,مسکوویم,[290],,,,;Lv,لیورموریم,[293],,,,;Ts,تنسین,[294],,,,;Og,اوگانسون,[294],,,,".split(";").map(s=>s.split(","));
 const N={H:"فراوان‌ترین عنصر جهان و سوخت خورشید.",He:"در فشار عادی حتی نزدیک صفر مطلق جامد نمی‌شود. بالون‌ها و خنک‌سازی MRI.",Li:"سبک‌ترین فلز؛ قلب باتری‌های گوشی.",Be:"در پنجره‌ی دستگاه‌های پرتو ایکس؛ غبارش سمی است.",B:"در شیشه‌ی پیرکس.",C:"الماس و گرافیت هر دو کربن خالص‌اند؛ پایه‌ی حیات.",N:"حدود ۷۸٪ هوا.",O:"حدود ۲۱٪ هوا و لازم برای تنفس.",F:"واکنش‌پذیرترین عنصر؛ ترکیباتش در خمیردندان.",Ne:"نور نارنجی-قرمز تابلوهای نئون.",Na:"با آب به‌شدت واکنش می‌دهد؛ جزء نمک خوراکی.",Mg:"مرکز مولکول کلروفیل.",Al:"فراوان‌ترین فلز پوسته‌ی زمین.",Si:"اساس تراشه‌های رایانه.",P:"در DNA و استخوان.",S:"بوی تخم‌مرغ گندیده از ترکیب آن با هیدروژن است.",Cl:"ضدعفونی آب.",K:"برای کار عصب‌ها لازم است؛ در موز.",Ca:"اصلی‌ترین فلز استخوان و دندان.",Ti:"محکم، سبک و سازگار با بدن؛ در ایمپلنت.",Cr:"فولاد ضدزنگ را ضدزنگ می‌کند.",Fe:"جزء هموگلوبین و بخش اصلی هسته‌ی زمین.",Cu:"رسانای عالی سیم‌ها.",Zn:"پوشش گالوانیزه برای جلوگیری از زنگ.",Ga:"در کف دست ذوب می‌شود.",Br:"یکی از دو عنصر مایع در دمای اتاق.",Ag:"رساناترین عنصر برای برق و گرما.",Sn:"همراه مس، برنز می‌سازد.",I:"برای غده‌ی تیروئید لازم است.",Xe:"در لامپ‌های پرنور و پیشرانه‌ی یونی.",Cs:"ساعت اتمی و تعریف ثانیه.",Nd:"آهنرباهای بسیار قوی.",W:"بالاترین نقطه ذوب در میان فلزها.",Os:"چگال‌ترین عنصر پایدار.",Pt:"کاتالیزور خودرو.",Au:"زنگ نمی‌زند و بسیار چکش‌خوار است.",Hg:"تنها فلز مایع در دمای اتاق معمولی؛ سمی.",Pb:"سپر در برابر پرتو؛ سمی.",U:"سوخت نیروگاه هسته‌ای.",Pu:"منبع انرژی برخی کاوشگرهای فضایی.",Am:"در آشکارساز دود.",Md:"به افتخار مندلیف، پدر جدول تناوبی.",Og:"آخرین عنصر شناخته‌شده‌ی جدول."};
@@ -307,4 +326,180 @@ const DS=`گازی بی‌رنگ و سبک‌ترین عنصر؛ در ساخت �
 به افتخار آزمایشگاه لیورمور آمریکا.
 نامش از ایالت تنسی گرفته شده است.
 به افتخار یوری اوگانسیان، فیزیک‌دان هسته‌ای.`.split("\n");
+function quiz(ok,all){const pool=E.filter(e=>N[e.s]),mix=a=>a.sort(()=>Math.random()-.5),four=mix([...pool]).slice(0,4),a=four[Math.random()*4|0];
+dlg.style.removeProperty("--x");dlg.style.removeProperty("--y");dlg.style.setProperty("--c","#8b5cf6");
+dlg.innerHTML=`<div class="bar">${close()}<b>⭐ ${fa(ok)} / ${fa(all)}</b></div><h2 style="font-size:4rem"><bdi>${a.s}</bdi></h2><div class="bar" style="justify-content:center">${four.map(e=>`<button data-z="${e.z}">${e.n}</button>`).join("")}</div><div class="bar" style="justify-content:center"><button id="go" hidden>▶</button></div>`;
+if(!dlg.open)dlg.showModal();const bs=[...dlg.querySelectorAll("[data-z]")];
+bs.forEach(b=>b.onclick=()=>{const win=+b.dataset.z==a.z;bs.forEach(x=>{x.disabled=true;if(+x.dataset.z==a.z)x.style.background="#16a34a"});if(!win)b.style.background="#dc2626";if(lang=="fa")$("go").parentNode.insertAdjacentHTML("beforebegin",`<p class="tip">${a.n}: ${DS[a.z-1]}</p>`);const go=$("go");go.hidden=false;go.onclick=()=>quiz(ok+win,all+1)})}
+$("qz").onclick=()=>quiz(0,0);
+const HIS="1766 Cavendish;1868 Janssen, Lockyer;1817 Arfwedson;1798 Vauquelin;1808 Gay-Lussac, Thénard, Davy;0;1772 D. Rutherford;1774 Scheele, Priestley;1886 Moissan;1898 Ramsay, Travers;1807 Davy;1755 Black;1825 Ørsted;1824 Berzelius;1669 Brand;0;1774 Scheele;1894 Rayleigh, Ramsay;1807 Davy;1808 Davy;1879 Nilson;1791 Gregor;1801 del Río;1797 Vauquelin;1774 Gahn;0;1735 Brandt;1751 Cronstedt;0;1746 Marggraf;1875 Lecoq de Boisbaudran;1886 Winkler;1250 Albertus Magnus;1817 Berzelius;1826 Balard;1898 Ramsay, Travers;1861 Bunsen, Kirchhoff;1790 Crawford;1794 Gadolin;1789 Klaproth;1801 Hatchett;1778 Scheele;1937 Perrier, Segrè;1844 Claus;1804 Wollaston;1802 Wollaston;0;1817 Stromeyer;1863 Reich, Richter;0;0;1782 Müller von Reichenstein;1811 Courtois;1898 Ramsay, Travers;1860 Bunsen, Kirchhoff;1808 Davy;1839 Mosander;1803 Berzelius, Hisinger, Klaproth;1885 Auer von Welsbach;1885 Auer von Welsbach;1945 Marinsky, Glendenin, Coryell;1879 Lecoq de Boisbaudran;1901 Demarçay;1880 Marignac;1843 Mosander;1886 Lecoq de Boisbaudran;1878 Delafontaine, Soret, Cleve;1843 Mosander;1879 Cleve;1878 Marignac;1907 Urbain;1923 Coster, Hevesy;1802 Ekeberg;1783 J. & F. Elhuyar;1925 Noddack, Tacke, Berg;1803 Tennant;1803 Tennant;1735 Ulloa;0;0;1861 Crookes;0;1753 Geoffroy;1898 P. & M. Curie;1940 Corson, MacKenzie, Segrè;1899 E. Rutherford, Owens;1939 Perey;1898 P. & M. Curie;1899 Debierne;1829 Berzelius;1913 Fajans, Göhring;1789 Klaproth;1940 McMillan, Abelson;1940 Seaborg et al.;1944 Seaborg et al.;1944 Seaborg et al.;1949 Thompson, Ghiorso, Seaborg;1950 Thompson, Ghiorso, Seaborg et al.;1952 Ghiorso et al.;1952 Ghiorso et al.;1955 Ghiorso et al.;1966 JINR (Dubna);1961 Ghiorso et al.;1969 JINR, Berkeley;1970 JINR, Berkeley;1974 Berkeley, Livermore;1981 GSI;1984 GSI;1982 GSI;1994 GSI;1994 GSI;1996 GSI;2004 RIKEN;1999 JINR, LLNL;2003 JINR, LLNL;2000 JINR, LLNL;2010 JINR, ORNL, LLNL, Vanderbilt;2002 JINR, LLNL".split(";");
+const L2=(a,b)=>lang=="fa"?a:b;
+function extra(z){const e=E[z-1],[full,sh]=conf(z),orbs=full.split(" ");
+const core=[2,10,18,36,54,86].filter(n=>n<z).pop();let short=full;
+if(core){const c=conf(core)[0].split(" ");short=`[${E[core-1].s}] `+orbs.filter(o=>!c.includes(o)).join(" ")}
+const boxes=orbs.map(o=>{const m=o.match(/(\d[spdf])<sup>(\d+)/),n={s:1,p:3,d:5,f:7}[m[1][1]],k=+m[2];
+return`<span class="orbx"><small>${m[1]}</small>${[...Array(n)].map((_,i)=>`<i>${k>i?"↑":""}${k>n+i?"↓":""}</i>`).join("")}</span>`}).join("");
+const h=HIS[z-1],[y,...w]=h.split(" ");
+return`<table><tr><th>English</th><td><bdi>${NM.en[z-1]}</bdi></td></tr>
+<tr><th>${L2("کشف","Discovery")}</th><td>${h=="0"?L2("از دوران باستان","Known since antiquity"):(z==33?"≈ ":"")+y}</td></tr>
+${h=="0"?"":`<tr><th>${L2("کاشف","Discoverer")}</th><td><bdi dir="ltr">${w.join(" ")}</bdi></td></tr>`}
+<tr><th>${L2("آرایش کوتاه","Short configuration")}</th><td><bdi dir="ltr">${short}</bdi></td></tr>
+<tr><th>${L2("الکترون‌های لایه‌ی آخر","Outer-shell electrons")}</th><td>${fa(sh[sh.length-1])}</td></tr></table>
+<p><b>${L2("نمودار اوربیتالی","Orbital diagram")}</b></p><div dir="ltr" style="text-align:left">${boxes}</div>`}
+const baseShow=show;show=function(z){baseShow(z);dlg.insertAdjacentHTML("beforeend",extra(z))};
+function cards(){const e=E[Math.random()*118|0];
+dlg.style.removeProperty("--x");dlg.style.removeProperty("--y");dlg.style.setProperty("--c",C[e.c][1]);
+dlg.innerHTML=`<div class="bar">${close()}</div><h2 style="font-size:4rem"><bdi>${e.s}</bdi></h2><div id="back" hidden><h2>${e.n}</h2>${lang=="fa"?`<p>${DS[e.z-1]}</p>`:""}</div><div class="bar" style="justify-content:center"><button id="flip">${L2("برگرداندن کارت","Flip")}</button><button id="nxc">${L2("کارت بعدی","Next card")}</button></div>`;
+if(!dlg.open)dlg.showModal();$("flip").onclick=()=>$("back").hidden=!$("back").hidden;$("nxc").onclick=cards}
+$("fc").onclick=cards;
+const DM=`حدود سه‌چهارم جرم ماده‌ی معمولی جهان است. سوختنش آب می‌سازد و سوخت پاک آینده به شمار می‌آید.
+نخست در طیف خورشید دیده شد. غواصان آن را در مخلوط تنفسی به کار می‌برند.
+در داروی تثبیت خلق و روان‌کارها هم کاربرد دارد. بخش بزرگی از آن از شورابه‌ها به دست می‌آید.
+زمرد و آکوامارین کانی‌های بریلیم‌دار هستند. آینه‌های تلسکوپ جیمز وب از آن ساخته شده‌اند.
+بوراکس مهم‌ترین منبع آشنای آن است. برای گیاهان ریزمغذی ضروری است.
+گرافن، لایه‌ای تک‌اتمی از آن، بسیار محکم و رساناست. کربن-۱۴ برای تعیین سن آثار باستانی به کار می‌رود.
+در پروتئین‌ها و DNA حضور دارد. بیشتر آن در صنعت صرف ساخت کود می‌شود.
+اوزون شکل سه‌اتمی آن است و جلوی پرتو فرابنفش را می‌گیرد. در بیمارستان و فولادسازی مصرف می‌شود.
+در ساخت تفلون و مواد سرمازا کاربرد دارد. فلوریت کانی اصلی آن است.
+از تقطیر هوای مایع به دست می‌آید. مایعش سرماساز است.
+نور زرد چراغ‌های خیابان از بخار آن است. در بدن برای تعادل مایعات لازم است.
+در آلیاژهای سبک خودرو و لپ‌تاپ استفاده می‌شود. به آنزیم‌های زیادی کمک می‌کند.
+از سنگ بوکسیت با برقکافت تهیه می‌شود. بازیافتش انرژی بسیار کمتری می‌خواهد.
+کوارتز اکسید آن است. سیلیکون‌های انعطاف‌پذیر هم از آن ساخته می‌شوند.
+مولکول انرژی سلول‌ها، ATP، فسفر دارد. سر کبریت با فسفر قرمز روشن می‌شود.
+در برخی آمینواسیدها هست. از دوران باستان شناخته شده است.
+نمک طعام ترکیب آن با سدیم است. اسید معده هم کلر دارد.
+حدود یک درصد هواست و سومین گاز فراوان آن است. درون لامپ‌ها از رشته محافظت می‌کند.
+سه عنصر اصلی کود NPK شامل آن است. نماد K از نام لاتین کالیوم می‌آید.
+مرمر و صدف عمدتاً کربنات کلسیم‌اند. برای انقباض ماهیچه لازم است.
+مندلیف وجودش را پیش‌بینی کرده بود. در قاب دوچرخه‌های سبک به کار می‌رود.
+دی‌اکسید آن رنگدانه‌ی سفید رنگ‌ها و ضدآفتاب است. در هواپیما مصرف می‌شود.
+ترکیباتش رنگ‌های متنوعی دارند. باتری‌های جریانی وانادیمی انرژی ذخیره می‌کنند.
+رنگ سرخ یاقوت و سبز زمرد تا حدی از آن است. سطح فلزات را براق می‌کند.
+در باتری‌های قلمی به صورت دی‌اکسید وجود دارد. برای بدن ریزمغذی است.
+زنگ آهن اکسید آن است. میدان مغناطیسی زمین از حرکت آهن مذاب هسته پدید می‌آید.
+در مرکز ویتامین B12 قرار دارد. آلیاژهایش در دمای بالا محکم می‌مانند.
+در بسیاری از شهاب‌سنگ‌ها همراه آهن است. آلیاژ نیتینول حافظه‌دار است.
+برنج و برنز از آلیاژهای آن‌اند. باکتری‌کش است.
+برای رشد و ترمیم زخم لازم است. اکسیدش در کرم‌های پوستی به کار می‌رود.
+مندلیف آن را اکاآلومینیم نامید و ویژگی‌هایش را پیش‌بینی کرد. آرسنید گالیم در سلول خورشیدی است.
+مندلیف آن را اکاسیلیسیم نامیده بود. نخستین ترانزیستورها از آن ساخته شدند.
+از قدیم به عنوان سم مشهور بود. آلودگی آب با آن مشکل مهمی است.
+نامش از الهه‌ی ماه گرفته شده است. در شامپوی ضدشوره دیده می‌شود.
+بیشتر از آب دریا و شورابه‌ها استخراج می‌شود. پوست را می‌سوزاند.
+نامش یعنی پنهان. متر زمانی بر اساس طول موج نور آن تعریف می‌شد.
+با طیف‌سنجی کشف شد و نامش به خط‌های سرخش اشاره دارد.
+استرانسیم-۹۰ از فراورده‌های خطرناک شکافت است. استخوان آن را مانند کلسیم جذب می‌کند.
+نامش از روستای ایتربی سوئد است. در لیزر YAG حضور دارد.
+اکسیدش در دندان مصنوعی و نگین بدلی به کار می‌رود. غلاف سوخت هسته‌ای هم از آن است.
+در سیم‌پیچ‌های ابررسانا همراه تیتانیم استفاده می‌شود.
+در فولادهای سخت و روان‌کارها کاربرد دارد. برخی آنزیم‌ها به آن نیاز دارند.
+تکنسیم-۹۹m پرکاربردترین ماده در تصویربرداری هسته‌ای است.
+نامش از نام لاتین سرزمین روس گرفته شده است. در مقاومت‌های الکترونیکی هست.
+از گران‌ترین فلزهاست. نامش به رنگ صورتی نمک‌هایش اشاره دارد.
+در خازن‌ها و دندان‌پزشکی نیز به کار می‌رود.
+ترکیبات آن در عکاسی سنتی حساس به نور بودند. خاصیت ضدمیکروبی دارد.
+تجمع آن به کلیه آسیب می‌زند. باید باتری‌هایش جداگانه دفع شوند.
+آنقدر نرم است که روی کاغذ رد می‌گذارد. نامش از خط نیلی طیف آن است.
+خم‌کردن میله‌ی قلع صدای ترق‌وتروق می‌دهد. در سرمای شدید ممکن است پودر شود.
+در گذشته در سرمه‌ی چشم ترکیب آن مصرف می‌شد. سمی است.
+نامش از واژه‌ی لاتین زمین است. در سلول خورشیدی کادمیم تلورید به کار می‌رود.
+کمبودش باعث گواتر می‌شود؛ به همین دلیل نمک را یددار می‌کنند.
+نامش یعنی بیگانه. نخستین ترکیب شناخته‌شده‌ی یک گاز نجیب با آن ساخته شد.
+سزیم-۱۳۷ از آلاینده‌های مهم حوادث هسته‌ای است.
+رنگ سبز آتش‌بازی از ترکیبات آن است. در گل حفاری چاه نفت مصرف می‌شود.
+در باتری‌های نیکل-فلز هیدرید خودروهای هیبریدی کاربرد دارد.
+فراوان‌ترین عنصر خاکی کمیاب است. در مبدل کاتالیستی هم هست.
+رنگ زرد-سبز به شیشه و سرامیک می‌دهد.
+آهنربای نئودیمیم-آهن-بور در هارد دیسک و بلندگو است.
+همه‌ی ایزوتوپ‌هایش پرتوزا هستند و در طبیعت بسیار ناچیز است.
+آهنربای ساماریم-کبالت گرمای زیادی را تحمل می‌کند.
+درخشش امنیتی اسکناس یورو از ترکیبات آن است.
+نامش به یاد شیمی‌دان فنلاندی، یوهان گادولین، است.
+در آلیاژهای تغییرشکل‌دهنده در میدان مغناطیسی نیز به کار می‌رود.
+نامش یعنی دسترسی دشوار. در موتورهای برقی مصرف می‌شود.
+نامش از نام لاتین استکهلم گرفته شده است.
+رنگ صورتی به شیشه می‌دهد. در لیزرهای دندان‌پزشکی هست.
+از کمیاب‌ترین لانتانیدهای پایدار است.
+در فیبرهای لیزری و ساعت‌های اتمی استفاده می‌شود.
+سخت‌ترین و چگال‌ترین لانتانید است و در پژوهش و کاتالیزور کاربرد محدودی دارد.
+خواص شیمیایی‌اش بسیار شبیه زیرکونیم است. در تراشه‌های جدید حضور دارد.
+خازن‌های کوچک گوشی همراه اغلب تانتالی‌اند.
+نماد W از ولفرام می‌آید. کاربید آن بسیار سخت است.
+از آخرین عنصرهای پایدار کشف‌شده است.
+نامش یعنی بو، چون اکسیدش بوی تندی دارد و سمی است.
+کیلوگرم و متر نمونه‌ی قدیمی از آلیاژ پلاتین-ایریدیم بودند.
+داروی سیس‌پلاتین برای درمان سرطان از آن ساخته می‌شود.
+نماد Au از آوروم است. یک گرم آن را می‌توان به ورقی بسیار بزرگ تبدیل کرد.
+نماد Hg یعنی نقره‌ی آبکی. بخارش برای اعصاب زیان‌آور است.
+نامش از خط سبز طیف آن می‌آید.
+نماد Pb از پلومبوم است و واژه‌ی لوله‌کشی انگلیسی از آن آمده است.
+تقریباً پایدار است؛ نیمه‌عمرش از سن جهان بسیار بیشتر است.
+نامش به افتخار لهستان است. دود تنباکو مقدار ناچیزی از آن دارد.
+کاربرد احتمالی آن در درمان هدفمند سرطان بررسی می‌شود.
+پس از دخانیات از عوامل مهم سرطان ریه است؛ تهویه مهم است.
+مارگاریت پره آن را کشف کرد و نام کشورش را بر آن گذاشت.
+رنگ‌کاران ساعت بر اثر تماس با آن بیمار شدند.
+نامش به معنی پرتو است و در تاریکی نور آبی می‌دهد.
+در طبیعت فراوان‌تر از اورانیم است.
+پیش از اکتینیم در زنجیره‌ی واپاشی اورانیم-۲۳۵ قرار دارد.
+اورانیم-۲۳۵ شکافت‌پذیر است و بخش کمی از اورانیم طبیعی را تشکیل می‌دهد.
+نامش از سیاره‌ی نپتون است، همان‌گونه که اورانیم از اورانوس.
+نامش از پلوتون است. بسیار سمی و پرتوزاست.
+نامش از قاره‌ی آمریکا گرفته شده است.
+پرتو آلفای آن در طیف‌سنج مریخ‌نوردها به کار رفته است.
+تنها به مقدار بسیار کم برای ساخت عنصرهای سنگین‌تر تولید می‌شود.
+در شناسایی رطوبت و مواد معدنی با نوترون کاربرد دارد.
+نام آن یادبود آلبرت اینشتین است.
+تنها در راکتور یا انفجار هسته‌ای به مقدار بسیار کم ساخته می‌شود.
+با بمباران اینشتینیم با ذرات آلفا ساخته شد.
+فقط برای پژوهش تولید می‌شود و نیمه‌عمر کوتاهی دارد.
+آخرین عضو آکتینیدهاست.
+نخستین عنصر پس از آکتینیدها و هم‌گروه هافنیم است.
+هم‌گروه تانتال است و فقط اتم‌به‌اتم ساخته می‌شود.
+از معدود عنصرهایی است که در زمان حیات صاحب‌نامش نام‌گذاری شد.
+با برخورد هسته‌های سنگین ساخته شد و بسیار ناپایدار است.
+آزمایش‌ها نشان می‌دهند رفتاری شبیه اسمیم دارد.
+ایزوتوپ‌هایش در چند ثانیه یا کمتر وامی‌پاشند.
+فقط چند اتم از آن ساخته شده است.
+انتظار می‌رود رفتاری نزدیک به طلا داشته باشد.
+احتمالاً فلزی بسیار فرّار است.
+نخستین عنصری است که در آسیا کشف شد.
+پیش‌بینی می‌شود رفتاری غیرعادی برای گروه کربن داشته باشد.
+بسیار ناپایدار است و در کمتر از چند ثانیه وامی‌پاشد.
+در شتاب‌دهنده و تنها به تعداد اندک ساخته می‌شود.
+در گروه هالوژن‌هاست ولی احتمالاً رفتار متفاوتی دارد.
+با وجود هم‌گروهی با گازهای نجیب، احتمالاً در دمای اتاق جامد است.`.split("\n");
+const show2=show;show=function(z){show2(z);if(lang=="fa")dlg.querySelector("table").insertAdjacentHTML("beforebegin",`<div class="more"><b>✨ بیشتر بدانیم</b><p>${DM[z-1]}</p></div>`)};
+const ISO={H:"¹H, ²H, ³H",He:"³He, ⁴He",Li:"⁶Li, ⁷Li",Be:"⁹Be",B:"¹⁰B, ¹¹B",C:"¹²C, ¹³C, ¹⁴C",N:"¹⁴N, ¹⁵N",O:"¹⁶O, ¹⁷O, ¹⁸O",F:"¹⁹F, ¹⁸F",Ne:"²⁰Ne, ²¹Ne, ²²Ne",Na:"²³Na, ²⁴Na",Mg:"²⁴Mg, ²⁵Mg, ²⁶Mg",Al:"²⁷Al, ²⁶Al",Si:"²⁸Si, ²⁹Si, ³⁰Si",P:"³¹P, ³²P",S:"³²S, ³³S, ³⁴S, ³⁶S",Cl:"³⁵Cl, ³⁷Cl",Ar:"³⁶Ar, ³⁸Ar, ⁴⁰Ar",K:"³⁹K, ⁴⁰K, ⁴¹K",Ca:"⁴⁰Ca, ⁴²Ca, ⁴⁴Ca",Fe:"⁵⁴Fe, ⁵⁶Fe, ⁵⁷Fe, ⁵⁸Fe",Co:"⁵⁹Co, ⁶⁰Co",Cu:"⁶³Cu, ⁶⁵Cu",Zn:"⁶⁴Zn, ⁶⁶Zn, ⁶⁸Zn",Br:"⁷⁹Br, ⁸¹Br",Sr:"⁸⁸Sr, ⁹⁰Sr",Tc:"⁹⁹Tc, ⁹⁹ᵐTc",Ag:"¹⁰⁷Ag, ¹⁰⁹Ag",I:"¹²⁷I, ¹³¹I",Cs:"¹³³Cs, ¹³⁷Cs",Au:"¹⁹⁷Au",Pb:"²⁰⁴Pb, ²⁰⁶Pb, ²⁰⁷Pb, ²⁰⁸Pb",Rn:"²²²Rn",Ra:"²²⁶Ra",Th:"²³²Th",U:"²³⁴U, ²³⁵U, ²³⁸U",Pu:"²³⁹Pu, ²³⁸Pu",Am:"²⁴¹Am"};
+const RX={H:["H₂O, NH₃","2H₂ + O₂ → 2H₂O"],Li:["Li₂CO₃, LiOH","2Li + 2H₂O → 2LiOH + H₂"],Be:["BeO","2Be + O₂ → 2BeO"],B:["H₃BO₃, B₂O₃","4B + 3O₂ → 2B₂O₃"],C:["CO₂, CH₄","C + O₂ → CO₂"],N:["NH₃, HNO₃","N₂ + 3H₂ ⇌ 2NH₃"],O:["H₂O, CO₂","2H₂O₂ → 2H₂O + O₂"],F:["HF, NaF","H₂ + F₂ → 2HF"],Na:["NaCl, NaOH","2Na + 2H₂O → 2NaOH + H₂"],Mg:["MgO, MgCl₂","2Mg + O₂ → 2MgO"],Al:["Al₂O₃","4Al + 3O₂ → 2Al₂O₃"],Si:["SiO₂","Si + O₂ → SiO₂"],P:["H₃PO₄, P₄O₁₀","P₄ + 5O₂ → P₄O₁₀"],S:["SO₂, H₂SO₄","S + O₂ → SO₂"],Cl:["NaCl, HCl","H₂ + Cl₂ → 2HCl"],K:["KCl, KNO₃","2K + 2H₂O → 2KOH + H₂"],Ca:["CaCO₃, CaO","CaCO₃ → CaO + CO₂"],Ti:["TiO₂","Ti + O₂ → TiO₂"],Cr:["Cr₂O₃","4Cr + 3O₂ → 2Cr₂O₃"],Mn:["MnO₂, KMnO₄","Mn + 2HCl → MnCl₂ + H₂"],Fe:["Fe₂O₃, Fe₃O₄","Fe₂O₃ + 3CO → 2Fe + 3CO₂"],Cu:["CuSO₄, CuO","Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag"],Zn:["ZnO","Zn + 2HCl → ZnCl₂ + H₂"],Br:["KBr, HBr","Cl₂ + 2KBr → 2KCl + Br₂"],Ag:["AgNO₃, AgCl","AgNO₃ + NaCl → AgCl + NaNO₃"],Sn:["SnO₂","Sn + O₂ → SnO₂"],I:["KI","Cl₂ + 2KI → 2KCl + I₂"],Ba:["BaSO₄","BaCl₂ + Na₂SO₄ → BaSO₄ + 2NaCl"],Hg:["HgO","2HgO → 2Hg + O₂"],Pb:["PbO, PbSO₄","Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O"],U:["UO₂, UF₆","UO₂ + 4HF → UF₄ + 2H₂O"]};
+let FAV=[];try{FAV=JSON.parse(localStorage.fav||"[]")}catch(x){}
+function pop(h){dlg.style.removeProperty("--x");dlg.style.removeProperty("--y");dlg.style.setProperty("--c","#8b5cf6");dlg.innerHTML=`<div class="bar">${close()}</div>`+h;if(!dlg.open)dlg.showModal()}
+const show3=show;show=function(z){show3(z);const e=E[z-1],s=e.s,r=RX[s];
+let h="";if(ISO[s])h+=`<tr><th>${L2("ایزوتوپ‌های مهم","Key isotopes")}</th><td><bdi dir="ltr">${ISO[s]}</bdi></td></tr>`;
+if(r)h+=`<tr><th>${L2("ترکیبات مهم","Compounds")}</th><td><bdi dir="ltr">${r[0]}</bdi></td></tr><tr><th>${L2("واکنش نمونه","Sample reaction")}</th><td><bdi dir="ltr">${r[1]}</bdi></td></tr>`;
+if(h)dlg.querySelector("table").insertAdjacentHTML("beforeend",h);
+dlg.querySelector(".bar").insertAdjacentHTML("beforeend",`<button id="star">${FAV.includes(z)?"★":"☆"}</button>`);
+$("star").onclick=()=>{FAV=FAV.includes(z)?FAV.filter(x=>x!=z):[...FAV,z];try{localStorage.fav=JSON.stringify(FAV)}catch(x){}$("star").textContent=FAV.includes(z)?"★":"☆"}};
+function favs(){pop(`<h2>★ ${L2("علاقه‌مندی‌ها","Favorites")}</h2><div class="bar">${FAV.map(z=>`<button data-z="${z}">${E[z-1].s} · ${E[z-1].n}</button>`).join("")||L2("با دکمه‌ی ☆ در صفحه‌ی هر عنصر اضافه کنید.","Tap ☆ on an element to add it.")}</div>`);dlg.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>show(+b.dataset.z))}
+const mass=z=>parseFloat(E[z-1].d[2].replace("[",""));
+function molar(f){const t=f.replace(/[₀-₉]/g,c=>c.charCodeAt(0)-8320).replace(/\s/g,""),k=t.match(/[A-Z][a-z]?|\d+|\(|\)/g);if(!k||k.join("")!=t)return null;
+const st=[0];let last=0;for(const x of k){if(x=="("){st.push(0);last=0}else if(x==")"){if(st.length<2)return null;last=st.pop();st[st.length-1]+=last}else if(/^\d/.test(x)){if(!last)return null;st[st.length-1]+=last*(+x-1);last=0}else{const e=E.find(e=>e.s==x);if(!e)return null;last=mass(e.z);st[st.length-1]+=last}}
+return st.length==1?st[0]:null}
+function calc(){pop(`<h2>${L2("جرم مولی","Molar mass")}</h2><div class="bar"><input id="fm" dir="ltr" placeholder="H2SO4, Ca(OH)2" autocapitalize="off"></div><p class="tip" id="mr"></p>`);
+$("fm").oninput=()=>{const m=molar($("fm").value);$("mr").textContent=m?m.toFixed(3)+" g/mol":L2("فرمول را با حروف بزرگ و کوچک درست بنویسید.","Type a valid formula.")}}
+function trend(k=3){const names={2:L2("جرم اتمی","Atomic mass"),3:L2("الکترونگاتیوی","Electronegativity"),4:L2("نقطه ذوب (K)","Melting point (K)"),6:L2("چگالی (g/cm³)","Density (g/cm³)")};
+const p=E.map(e=>[e.z,parseFloat(e.d[k].replace("[",""))]).filter(a=>!isNaN(a[1])),max=Math.max(...p.map(a=>a[1]));
+pop(`<div class="bar">${Object.keys(names).map(i=>`<button data-k="${i}">${names[i]}</button>`).join("")}</div><h3>${names[k]}</h3><div class="scroll" dir="ltr"><svg viewBox="0 0 490 220" style="max-width:none;width:490px"><text x="2" y="10" font-size="10" fill="currentColor">${max}</text>${p.map(([z,v])=>`<rect x="${z*4}" y="${200-v/max*185}" width="3" height="${v/max*185}" fill="${C[E[z-1].c][1]}"><title>${E[z-1].s}: ${v}</title></rect>`).join("")}<text x="4" y="214" font-size="10" fill="currentColor">Z = 1</text><text x="450" y="214" font-size="10" fill="currentColor">118</text></svg></div>`);
+dlg.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>trend(+b.dataset.k))}
+function levels(){let b=[0,0,0];try{b=JSON.parse(localStorage.best||"[0,0,0]")}catch(x){}
+pop(`<h2>🏆</h2><div class="bar">${[L2("آسان","Easy"),L2("متوسط","Medium"),L2("سخت","Hard")].map((n,i)=>`<button data-l="${i}">${n} · ${L2("رکورد","best")} ${fa(b[i])}/${fa(10)}</button>`).join("")}</div>`);
+dlg.querySelectorAll("[data-l]").forEach(x=>x.onclick=()=>ask(+x.dataset.l,0,0))}
+function ask(l,n,ok){if(n==10){try{const b=JSON.parse(localStorage.best||"[0,0,0]");b[l]=Math.max(b[l],ok);localStorage.best=JSON.stringify(b)}catch(x){}pop(`<h2>⭐ ${fa(ok)} / ${fa(10)}</h2><div class="bar"><button id="ag">↻</button></div>`);$("ag").onclick=levels;return}
+const mix=a=>a.sort(()=>Math.random()-.5),four=mix(E.slice(0,[20,56,118][l])).slice(0,4),a=four[Math.random()*4|0];
+const q=[`${L2("نماد","Symbol of")} ${a.n}?`,`${L2("عدد اتمی","Atomic number of")} ${a.n}?`,`${L2("کدام عنصر عدد اتمی","Which element has Z =")} ${fa(a.z)}${L2(" دارد؟","?")}`][l],label=e=>[e.s,fa(e.z),e.n][l];
+pop(`<b>${fa(n+1)} / ${fa(10)} · ⭐ ${fa(ok)}</b><h3>${q}</h3><div class="bar">${four.map(e=>`<button data-z="${e.z}">${label(e)}</button>`).join("")}</div><div class="bar"><button id="go" hidden>▶</button></div>`);
+const bs=[...dlg.querySelectorAll("[data-z]")];bs.forEach(b=>b.onclick=()=>{const win=+b.dataset.z==a.z;bs.forEach(x=>{x.disabled=true;if(+x.dataset.z==a.z)x.style.background="#16a34a"});if(!win)b.style.background="#dc2626";$("go").hidden=false;$("go").onclick=()=>ask(l,n+1,ok+win)})}
+$("lv").onclick=levels;$("tr").onclick=()=>trend();$("mm").onclick=calc;$("fv").onclick=favs;
+if(typeof navigator!="undefined"&&"serviceWorker"in navigator&&location.protocol=="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>
